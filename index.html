@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottega alla pari</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bottega-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, präzise, von Architekt zu Architekt. Wie das Angebot als PDF, nur lebendig.
+   IDEA: das Logo zeichnet sich selbst: Linien, dann ein Schwarm aus Punkten, dann die Handschrift.
+   PICTURE: das animierte Logo als Auftakt, danach echte Bilder aus Vorträgen, Modellen und der Eco-Box.
+   COLOUR and TYPE: Schwarz auf Weiß, nachts umgekehrt, warmes Grau als einziger Akzent. Poppins wie im Angebot.
+   LAYOUT: volle Bänder, große Zahlen, Karten in ruhigen Rastern, eine Spalte auf dem Handy. */
+:root{color-scheme:dark;--bg:#0d0d0d;--ink:#f2f2ef;--mute:#a6a39d;--line:#2b2a28;--card:#171716;--grey:#8f8a83}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#66635e;--line:#dedbd6;--card:#f4f3f0;--grey:#a39e96}
+body,nav.top,.tt,.btn{transition:background-color .4s ease,color .4s ease,border-color .4s ease}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Poppins,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--grey);text-underline-offset:3px}
+a:hover{color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px);border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:18px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}
+.k{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.rule{height:4px;background:var(--ink);margin-bottom:14px}.rule.g{background:var(--grey)}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:20px;align-items:center;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;font-size:14px}
+nav.top b{margin-right:auto;font-weight:700}
+nav.top a{text-decoration:none;padding:10px 0}
+.tt{min-height:36px;padding:0 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:500 13px Poppins,sans-serif;cursor:pointer}
+/* Logo */
+.hero{padding:clamp(24px,4vw,56px) max(5vw,18px) clamp(36px,5vw,72px)}
+.logo{display:block;width:min(100%,900px);height:auto;cursor:pointer}
+.claim{font-size:clamp(22px,2.6vw,32px);font-style:italic;font-weight:300;margin:10px 0 0;color:var(--mute)}
+.logo .dt{transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.hero .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(26px,3vw,36px)}
+.hero .sub{font-size:13px;color:var(--mute);margin:10px 0 18px;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px;margin:6px 8px 0 0}
+.btn.f{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--grey);border-color:var(--grey);color:var(--bg)}
+/* Haltung */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:26px}
+.pic{height:140px;margin:4px 0 10px;display:flex;align-items:center;justify-content:flex-start}
+.pic svg{width:80%;height:80%;stroke:var(--ink);fill:none}
+.pic .ico{width:140px;height:140px;margin-left:-14px}
+.ico .gl{fill:var(--ink);stroke:none}.ico .ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}.ico .cut{fill:var(--bg);stroke:none}
+.zw{display:block;overflow:hidden;position:relative}
+.zw img{transition:transform .8s cubic-bezier(.2,.7,.2,1);display:block;width:100%}
+.zw:hover img,a:hover .zw img{transform:scale(1.07)}
+@media (prefers-reduced-motion:reduce){.zw img{transition:none}}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:34px}
+.prin b{display:block;margin-bottom:4px}
+/* Zahlen */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.num b{display:block;font-size:clamp(46px,7vw,88px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:10px;font-size:15px;color:var(--mute);max-width:26ch}
+.time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.time div{padding:14px 12px 0 0;position:relative}
+.time div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.time div:last-child::before{background:var(--grey)}
+.time b{font-size:21px;display:block}
+/* Werkzeuge */
+.tools{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mini{display:block;width:60px;height:44px;margin-bottom:6px}
+.tl{list-style:none;padding:0;margin:20px 0}
+.tl li{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:3px solid var(--grey);font-size:clamp(18px,1.7vw,22px);line-height:1.45;font-weight:300}
+blockquote footer{font-size:14px;color:var(--mute);margin-top:8px;font-weight:400}
+/* Methode */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+figure{margin:0}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--card)}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:30px 0 20px;border-top:2px solid var(--ink)}
+.chain div{padding:16px 10px 0 0;position:relative;font-size:14px;color:var(--mute)}
+.chain div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.chain b{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+/* Galerie */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:22px}
+.gal a{flex:0 0 clamp(200px,24vw,280px);scroll-snap-align:start;text-decoration:none}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--card)}
+.gal span{display:block;font-size:14px;margin-top:8px;font-weight:500}
+.gnav{display:flex;gap:8px;justify-content:flex-end}
+.gnav button{min-width:44px;min-height:44px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.sculpt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 22px}.sculpt img{aspect-ratio:1/1}
+.tut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.tut a{display:block;padding:18px;background:var(--card);text-decoration:none}
+/* Vorträge */
+.talks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(16px,3vw,32px);margin-top:26px}
+.talk.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 clamp(20px,3vw,40px);align-items:end}
+.talk.lead .tx{padding-bottom:6px}.talk.lead img{aspect-ratio:3/2;object-position:center;margin:0}
+.talk.lead h3{font-size:clamp(24px,2.6vw,34px)}.talk.lead p{font-size:16px}
+.talk img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left center;display:block;background:var(--card);margin-bottom:12px}
+.talk h3{font-size:17px}
+.talk p{font-size:14.5px;color:var(--mute);margin:0 0 6px}
+.talk a.l{font-size:14px;font-weight:500;margin-right:14px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px);margin-top:30px}
+.more div{padding:14px 0;border-top:1px solid var(--line)}
+/* Stimmen und Erfahrung */
+.house{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px;margin-top:40px}.house .big{grid-column:span 2;grid-row:span 2}.house .wide{grid-column:1/-1}.house .wide img{aspect-ratio:auto}
+.house .tall{grid-row:span 2;display:flex;flex-direction:column}.house .tall .zw{flex:1}.house .tall img{aspect-ratio:auto;height:100%;object-fit:cover;object-position:top}
+.sign{margin:34px 0 30px}
+.street{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s cubic-bezier(.6,.1,.3,1) .2s}
+.sign.in .street{clip-path:inset(0 0 0 0)}
+.signrow{display:flex;gap:24px;align-items:center;margin-top:22px}
+.nr{width:clamp(120px,16vw,200px);flex:none;fill:none;stroke:var(--ink);stroke-width:10;stroke-dasharray:1800;stroke-dashoffset:1800;transition:stroke-dashoffset 2s ease 1.2s}
+.sign.in .nr{stroke-dashoffset:0}
+.signrow p{margin:0;max-width:52ch}
+.triad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:40px}
+.triad img{aspect-ratio:auto;height:clamp(150px,18vw,240px);object-fit:cover}
+.dwg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(20px,4vw,48px)}
+.dwg .full{grid-column:1/-1}
+.dwg img.draw{display:block;width:100%;height:auto;aspect-ratio:auto;background:none;margin:0 auto;object-fit:contain}
+:root[data-theme=light] .street,:root[data-theme=light] .draw{filter:invert(1)}
+.house .big{display:flex;flex-direction:column}.house .big img{aspect-ratio:auto;flex:1;min-height:300px}
+.voice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ph img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.exp{list-style:none;margin:14px 0 0;padding:0;position:relative;--p:0;isolation:isolate}
+.exp::before{content:"";position:absolute;left:calc(5.2em + 1px);top:0;width:2px;height:calc(var(--p)*100%);background:var(--ink);z-index:-1}
+.exp::after{content:"";position:absolute;left:calc(5.2em + 1px);top:0;bottom:0;width:2px;background:var(--line);z-index:-2}
+.exp li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 28px;padding:14px 0;position:relative}
+.exp li b{font-size:clamp(20px,2vw,26px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;opacity:.25;transition:opacity .6s ease}
+.exp li::before{content:"";position:absolute;left:calc(5.2em - 6px);top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.exp li>div{opacity:0;transform:translateX(18px);transition:opacity .7s ease .1s,transform .7s ease .1s;max-width:70ch}
+.exp li.in b{opacity:1}.exp li.in::before{transform:scale(1)}.exp li.in>div{opacity:1;transform:none}
+.exp li:last-child.in::before{background:var(--grey);border-color:var(--grey)}
+.exp .h{display:block;font-weight:500;font-size:16px}.exp li span:not(.h){display:block;color:var(--mute);font-size:14.5px}
+/* Angebot */
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(16px,3vw,32px);margin-top:10px}
+.grp{margin-top:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.offer h3 span{color:var(--grey);margin-right:8px}
+.offer p{font-size:15px;margin:0 0 6px}
+.offer ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;color:var(--mute)}
+.contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:end;margin-top:44px;padding-top:28px;border-top:2px solid var(--ink)}
+.contact span{white-space:nowrap}
+footer.end{padding:28px max(5vw,18px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.tools,.voice,.hero .cols,.contact,.talk.lead{grid-template-columns:minmax(0,1fr)}.talks{grid-template-columns:repeat(2,minmax(0,1fr))}.talk.lead .zw{grid-row:auto;margin-bottom:12px}.time,.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media (max-width:600px){.exp li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.exp::before,.exp::after{left:calc(3.6em + 1px)}.exp li::before{left:calc(3.6em - 6px)}.house{grid-template-columns:minmax(0,1fr)}.house .big,.house .tall{grid-column:auto;grid-row:auto}.dwg,.triad{grid-template-columns:minmax(0,1fr)}.signrow{flex-direction:column;align-items:flex-start}.sculpt{grid-template-columns:minmax(0,1fr)}body{font-size:15.5px}.three,.prin,.two,.tut,.talks,.more,.exp,.offer,.nums{grid-template-columns:minmax(0,1fr)}.time,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top a.o{display:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Abschnitte">
+  <b>Bottega alla pari</b>
+  <a href="#haltung">Haltung</a>
+  <a class="o" href="#methode">Methode</a>
+  <a class="o" href="#form">Form &amp; Function</a>
+  <a class="o" href="#tutorial">Tutorial</a>
+  <a href="#vortraege">Vorträge</a>
+  <a href="#angebot">Angebot</a>
+  <button type="button" id="tt" class="tt" aria-label="Hell oder dunkel umschalten">Hell</button>
+</nav>
+
+<header class="hero"><div class="wrap">
+  <svg class="logo" id="logo" viewBox="0 0 2020 1120" role="img" aria-label="Bottega alla pari">
+    <defs>
+      <mask id="mL" maskUnits="userSpaceOnUse" x="0" y="0" width="2020" height="1120"><image href="img/m-lines.png" width="2020" height="1120"/></mask>
+      <mask id="mB" maskUnits="userSpaceOnUse" x="0" y="0" width="2020" height="1120"><image href="img/m-bottega.png" width="2020" height="1120"/></mask>
+      <mask id="mA" maskUnits="userSpaceOnUse" x="0" y="0" width="2020" height="1120"><image href="img/m-allapari.png" width="2020" height="1120"/></mask>
+      <clipPath id="cL"><rect id="rL" x="0" y="0" width="2020" height="1120"/></clipPath>
+      <linearGradient id="gB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <mask id="rvB" maskUnits="userSpaceOnUse" x="0" y="0" width="2020" height="1120"><g id="penB"><rect x="-400" y="0" width="1400" height="480" fill="url(#gB)" transform="skewX(-14)"/></g></mask>
+      <clipPath id="cA"><rect id="rA" x="0" y="0" width="2020" height="1120"/></clipPath>
+    </defs>
+    <g clip-path="url(#cL)"><rect width="2020" height="1120" style="fill:var(--ink)" mask="url(#mL)"/></g>
+    <g id="dots" style="fill:var(--ink)"></g>
+    <g mask="url(#rvB)"><rect width="2020" height="1120" style="fill:var(--ink)" mask="url(#mB)"/></g>
+    <g clip-path="url(#cA)"><rect width="2020" height="1120" style="fill:var(--bg)" mask="url(#mA)"/></g>
+  </svg>
+  <p class="claim">Dalla linea allo spazio.</p>
+  <div class="cols">
+    <div>
+      <h1>Gestaltung auf Augenhöhe. Von Architekt zu Architekt.</h1>
+      <p class="sub">Digitale Strategie, vom Entwurf aus gedacht</p>
+      <p class="lead">Bottega alla pari begleitet Architekturbüros und Designstudios vom digitalen Werkzeug zur eigenen Methode: mit CAD, BIM und KI, im Dienst ihrer Entwurfskultur.</p>
+    </div>
+    <div>
+      <p><b>Marco Iannelli, Architekt.</b> Seit 2010 an der Schnittstelle von Software und Architekturpraxis.</p>
+      <p class="small">Deutsch · Italiano · English</p>
+      <a class="btn f" href="#kontakt">Gespräch vereinbaren</a><a class="btn" href="#angebot">Angebot</a>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="haltung"><div class="wrap">
+  <div class="k rv">Haltung</div>
+  <h2 class="rv">Vom Werkzeug zum Co-Autor.</h2>
+  <div class="three">
+    <div class="rv"><div class="rule"></div><h3>Pinsel</h3><div class="k">CAD · seit 2010</div>
+      <div class="pic"><svg class="ico" viewBox="0 0 160 160" aria-hidden="true"><g class="gl" transform="rotate(35 80 80)">
+<path d="M66 58 C 64 42, 70 26, 80 8 C 90 26, 96 42, 94 58 Z"/>
+<rect x="64" y="61" width="32" height="22" rx="2"/><rect class="cut" x="64" y="67" width="32" height="2.4"/><rect class="cut" x="64" y="73" width="32" height="2.4"/>
+<path d="M67 86 L93 86 C 91 102, 86 122, 84 142 C 83 148, 77 148, 76 142 C 74 122, 69 102, 67 86 Z"/></g></svg></div>
+      <p>Der Computer als Werkzeug. Er führt aus, was die Hand vorgibt.</p></div>
+    <div class="rv"><div class="rule"></div><h3>Muse</h3><div class="k">BIM · seit 2012</div>
+      <div class="pic"><svg class="ico" viewBox="0 0 160 160" aria-hidden="true"><g class="gl">
+<path id="muse" d="M62 44 C 68 26, 98 20, 110 36 C 116 44, 116 52, 115 58 L 123 76 C 124 78, 123 79, 121 79 L 116 80 C 117 83, 117 85, 115 86 L 118 89 C 116 91, 115 92, 115 94 C 116 100, 112 104, 105 103 C 101 103, 99 107, 99 112 C 100 118, 110 122, 120 126 L 120 130 L 48 130 L 48 126 C 60 122, 70 114, 67 100 C 54 98, 44 88, 46 76 C 38 70, 40 54, 52 50 C 54 47, 58 45, 62 44 Z"/>
+<path class="cut" d="M60 56 C 72 48, 92 44, 108 46 L 108 49 C 92 48, 74 52, 62 59 Z"/>
+<path class="cut" d="M58 72 C 60 64, 66 60, 72 62 C 68 64, 64 68, 62 76 Z"/>
+<rect x="58" y="134" width="52" height="5" rx="1"/><rect x="64" y="142" width="40" height="7" rx="1"/>
+</g></svg></div>
+      <p>Der Computer als Inspiration. Er zeigt, was eine Entscheidung bewirkt.</p></div>
+    <div class="rv"><div class="rule g"></div><h3>Co-Autor</h3><div class="k">KI · heute</div>
+      <div class="pic"><svg class="ico" viewBox="0 0 160 160" aria-hidden="true">
+<path class="gl" d="M80 30 C 68 26, 56 30, 52 40 C 40 42, 34 54, 38 64 C 30 72, 30 86, 38 92 C 34 104, 42 116, 54 116 C 58 126, 70 130, 80 126 Z"/>
+<g fill="none" style="stroke:var(--bg)" stroke-width="3.6" stroke-linecap="round"><path d="M78 46 C 70 44, 62 50, 64 58"/><path d="M48 66 C 56 64, 64 70, 66 78"/><path d="M78 94 C 68 92, 60 98, 62 106"/><path d="M46 90 C 52 88, 56 84, 54 78"/><path d="M78 72 C 74 76, 74 82, 78 84"/></g>
+<g class="ln" stroke-width="5"><path d="M84 40 L96 40 L104 32"/><path d="M84 60 L102 60 L110 52"/><path d="M84 80 L116 80"/><path d="M84 100 L102 100 L110 108"/><path d="M84 120 L96 120 L104 128"/></g>
+<g class="gl"><circle cx="106" cy="30" r="6"/><circle cx="112" cy="50" r="6"/><circle cx="120" cy="80" r="6"/><circle cx="112" cy="110" r="6"/><circle cx="106" cy="130" r="6"/></g></svg></div>
+      <p>Entwerfen im Dialog. Der Computer schlägt vor, der Mensch entscheidet und verantwortet.</p></div>
+  </div>
+  <p class="rv" style="margin-top:22px"><b>Warum Muse:</b> <span class="small">Ein Modell, das Flächen, Mengen und Ökobilanz mitführt, macht die Folgen einer Entscheidung sichtbar, solange der Entwurf noch offen ist. Pinsel und Muse für Picasso: das Leitbild seit 2016. Heute kommt der Co-Autor hinzu. Und wir wissen genau, wann wir zur Skizze greifen.</span></p>
+  <div class="prin">
+    <div class="rv"><b>Wir denken vom Entwurf aus. Nicht von der Software.</b><span class="small">Entwurf lehren mit Werkzeugen, am besten mit digitalen: höhere Qualität der Gestaltung, einfacher erreicht und skalierbar.</span></div>
+    <div class="rv"><b>Wir geben keine Haltung vor. Wir schärfen Ihre.</b><span class="small">Wir verstehen, wie Ihr Büro gestaltet, und bereiten den Weg. Gehen müssen Sie ihn selbst.</span></div>
+    <div class="rv"><b>Alla pari.</b><span class="small">Wir lehren, was wir selbst bauen. Von Architekt zu Architekt.</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="nums">
+    <div class="num rv"><b data-n="2010">2010</b><span>an der Schnittstelle von Software und Architekturpraxis</span></div>
+    <div class="num rv"><b data-n="25" data-s="+">25+</b><span>Büros und Partner begleitet</span></div>
+    <div class="num rv"><b data-n="3000" data-f="1">3.000</b><span>Anmeldungen zum Webinar „KI in Vectorworks 2026“</span></div>
+  </div>
+  <div class="time rv">
+    <div><b>2010</b><span class="small">Produktmanager, Werkzeuge spezifiziert</span></div>
+    <div><b>2012</b><span class="small">BIM: der Computer als Muse</span></div>
+    <div><b>2016</b><span class="small">Coach.ing, Leitbild Pinsel und Muse</span></div>
+    <div><b>2018</b><span class="small">Gründung 2N2L</span></div>
+    <div><b>2026</b><span class="small">Bottega alla pari</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="werkzeuge"><div class="wrap tools">
+  <div>
+    <div class="k rv">Werkzeuge mitgestaltet</div>
+    <h2 class="rv">Wir lehren, was wir selbst bauen.</h2>
+    <p class="lead rv">Als Fachingenieur, nicht als Programmierer: Wettbewerb analysiert, Funktionen beschrieben, Alpha Versionen getestet und mit den Entwicklern festgelegt, was ein Werkzeug in Vectorworks können muss.</p>
+    <ul class="tl rv">
+      <li><b>Flächenunterteilung</b><span>Freie Flächen in Paneele gliedern, die Grundlage parametrischer Fassaden.</span></li>
+      <li><b>Marionette</b><span>Visuelles Programmieren direkt in Vectorworks.</span></li>
+      <li><b>Kurven&shy;verbindung</b><span>Loft: aus Profilen wird eine Fläche, aus Linien Raum.</span></li>
+    </ul>
+    <blockquote class="rv">„Das war damals schon Vibe Coding. Ich beschreibe, was der Entwurf braucht, jemand anderes setzt es um. Früher ein Programmierer, heute die KI. Die Kompetenz ist dieselbe geblieben.“<footer>Marco Iannelli</footer></blockquote>
+  </div>
+  <div>
+    
+    <figure ><img src="img/flaechen-modell.jpg" alt="Vectorworks Modell: verwundene Fläche aus extrudierten Ellipsen, erzeugt mit der Flächenunterteilung" style="aspect-ratio:auto"><figcaption>Das Modell: Flächenunterteilung in Vectorworks</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="methode"><div class="wrap">
+  <div class="k rv">Methode</div>
+  <h2 class="rv" style="font-weight:300;font-style:italic">Dalla linea allo spazio.</h2>
+  <p class="lead rv"><b style="color:var(--ink);font-weight:500">Von der Entwurfsidee zur Fertigungsinformation.</b> Durchgängig digital gedacht.</p>
+  <div class="two rv">
+    <figure><img src="img/eco-pattern.jpg" alt="Pattern der Fassade aus Nullen und Einsen im Vectorworks Modell"><figcaption>Die Linie: Pattern der Fassade im Vectorworks Modell</figcaption></figure>
+    <figure><img src="img/eco-fassade.jpg" alt="Gefräste Fassade der Eco-Box mit Ziffernmuster"><figcaption>Der Raum: gefräste Fassade der Eco-Box · Foto © HFT Stuttgart</figcaption></figure>
+  </div>
+  <div class="chain rv">
+    <div><b>Entwurf</b>Idee und Regel</div><div><b>Modell</b>Pattern im Modell</div><div><b>Daten</b>Fertigungsdaten</div><div><b>Prüfung</b>Mockup 1:1 im Vergleich</div><div><b>Fertigung</b>CNC Fräsung</div>
+  </div>
+  <p class="rv"><b>Am Beispiel der Eco-Box:</b> Das Pattern entsteht als Regel im Modell, Mockups werden 1:1 gefräst und verglichen. Die Kette ist digital, die Entscheidung trifft der Mensch.</p>
+  <p class="rv small"><b style="color:var(--ink)">Was das bringt:</b> weniger Medienbrüche · nachvollziehbare Informationen · bessere Zusammenarbeit von Planung und Fertigung · mehr gestalterische Kontrolle bis ins Detail</p>
+</div></section>
+
+<section class="band" id="form"><div class="wrap">
+  <div class="k rv">Form &amp; Function</div>
+  <h2 class="rv">Faszinierende Geometrien, konstruiert.</h2>
+  <p class="lead rv">Bekannte Bauten und Objekte, analysiert und nachgebaut: als Übung, Tutorial und Lernpfad.</p>
+  <div class="sculpt rv">
+    <figure><img src="img/sculpt-panton.jpg" alt="Panton Chair, von Hand in Vectorworks modelliert"><figcaption><b>Panton Chair · 2010</b><br>Von Hand in Vectorworks modelliert, mit KI gerendert.</figcaption></figure>
+    <figure><img src="img/sculpt-kelch.jpg" alt="Kelchstütze Stuttgart 21, Modell"><figcaption><b>Kelchstütze · 2026</b><br>Stuttgart 21. Von Hand in Vectorworks modelliert, mit KI gerendert.</figcaption></figure>
+    <figure><img src="img/sculpt-pieta.jpg" alt="Pietà als Punktwolke mit Begrenzungsquader"><figcaption><b>Pietà · 2026</b><br>Michelangelos Block kam zuerst. Meiner kommt zuletzt, und er ist leer.</figcaption></figure>
+  </div>
+  <div class="tut rv">
+    <a href="https://www.vectorworks.de/node/3003"><span class="k">Vectorworks Lernpfad · Form &amp; Function 1</span><br><b>Kelchstützen Stuttgart 21</b><br><span class="small">Kurven verbinden, Flächen trimmen, Verrundungen.</span></a>
+    <a href="https://www.vectorworks.de/node/3006"><span class="k">Vectorworks Lernpfad · Form &amp; Function 4</span><br><b>Fassade Vancouver House</b><br><span class="small">Doppelt gewölbte Fassade mit NURBS und parametrischen Kopien.</span></a>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="gnav"><button type="button" id="gp" aria-label="Zurück">←</button><button type="button" id="gn" aria-label="Weiter">→</button></div>
+</div></section>
+
+<section class="band" id="tutorial"><div class="wrap">
+  <div class="k rv">Architektur Tutorial</div>
+  <h2 class="rv">Gebaut, gelehrt, weitergedacht.</h2>
+  <p class="lead rv">Die Odenwaldstraße in Schwäbisch Gmünd: ein Mehrfamilienhaus am Hang, als Baugruppe initiiert, geplant und 2018 bezogen. Dasselbe Modell wurde zum Beispielprojekt im Vectorworks Tutorial „Architektur-BIM“, mit Nennung als Urheber des Entwurfs.</p>
+  <div class="sign rv" id="sign">
+    <img class="street" src="img/odenwaldstrasse.png" alt="Schriftzug Odenwaldstraße">
+    <div class="signrow">
+      <svg class="nr" viewBox="0 0 400 104" role="img" aria-label="Hausnummer 8 als Gebäudefigur"><rect x="5" y="5" width="390" height="46"/><rect x="45" y="51" width="310" height="48"/></svg>
+      <p class="small">Schriftzug und Hausnummer: jeder Buchstabe eigener Entwurf. Die Acht ist das Haus selbst, zwei liegende Riegel übereinander.</p>
+    </div>
+  </div>
+  <div class="triad rv">
+    <figure><img src="img/haus-skizze.jpg" alt="Handskizze des Hauses, gestapelte Volumen"><figcaption><b>Hand.</b> Skizze, 22.09.2015</figcaption></figure>
+    <figure><img src="img/haus-cad.jpg" alt="Ansicht des Hauses als CAD Zeichnung"><figcaption><b>Daten.</b> Ansicht, CAD</figcaption></figure>
+    <figure><img src="img/haus-home.jpg" alt="Das gebaute Haus in der Abendsonne"><figcaption><b>Haus.</b> Happy 2gether, Co-Housing</figcaption></figure>
+  </div>
+  <div class="dwg">
+    <figure class="full rv"><img class="draw" src="img/haus-nord.png" alt="Ansicht Nord, Straßenseite mit Figuren"><figcaption><b>Ansicht Nord.</b> Die Straßenseite: ein Riegel, Carports, Eingänge</figcaption></figure>
+    <figure class="rv"><img class="draw" src="img/haus-west.png" alt="Ansicht West, das Haus am Hang"><figcaption><b>Ansicht West.</b> Das Haus am Hang</figcaption></figure>
+    <figure class="rv"><img class="draw" src="img/haus-sued.png" alt="Ansicht Süd, Talseite"><figcaption><b>Ansicht Süd.</b> Die Talseite, Blick auf Altstadt und Kaiserberge</figcaption></figure>
+    <figure class="full rv"><img class="draw" src="img/haus-schnitt11.png" alt="Schnitt 1-1 durch beide Geschosse auf Stützen" style="max-width:860px"><figcaption><b>Schnitt 1-1.</b> Zwei Geschosse auf Stützen, der Hang bleibt</figcaption></figure>
+  </div>
+  <div class="house">
+    <figure class="big rv"><img src="img/haus-abend.jpg" alt="Mehrfamilienhaus Odenwaldstraße in der Abenddämmerung"><figcaption><b>Gebaut.</b> Multi Family Co-Housing, 2018</figcaption></figure>
+    <figure class="rv"><img src="img/tutorial-heft.jpg" alt="Zwei Hefte Vectorworks Tutorial Architektur-BIM mit dem Haus auf dem Titel"><figcaption><b>Gelehrt.</b> Tutorial „Architektur-BIM“, Lehrheft des Herstellers, 2020</figcaption></figure>
+    <figure class="rv"><img src="img/haus-bim.jpg" alt="Schnitt durch das BIM Modell mit Fensterliste"><figcaption><b>Modelliert.</b> Schnitt und Fensterliste aus einem Modell, openBIM</figcaption></figure>
+    <figure class="wide rv"><img src="img/haus-strasse.jpg" alt="Straßenseite mit Schriftzug Odenwaldstraße und Hausnummer an der Fassade"><figcaption><b>Straßenseite.</b> Schriftzug und Hausnummer an der Fassade</figcaption></figure>
+    <figure class="tall rv"><img src="img/haus-plaene.jpg" alt="Planblatt mit Lageplan, Grundrissen, Schnitten und Ansichten"><figcaption><b>Pläne.</b> Lageplan, Grundrisse, Schnitte, Ansichten</figcaption></figure>
+    <figure class="rv"><img src="img/haus-wohnen.jpg" alt="Wohnraum mit Kamin und Blick ins Tal"><figcaption><b>Wohnen.</b> Der Blick ins Tal</figcaption></figure>
+    <figure class="rv"><img src="img/haus-spatenstich.jpg" alt="Die Baugruppe beim Spatenstich am Hang"><figcaption><b>Baugruppe.</b> Spatenstich</figcaption></figure>
+    <figure class="rv"><img src="img/haus-essen.jpg" alt="Essplatz mit Panoramafenster ins Grüne"><figcaption><b>Essen.</b> Das Fenster als Bild</figcaption></figure>
+    <figure class="rv"><img src="img/haus-aufstockung.jpg" alt="Visualisierung einer Aufstockung mit Dachterrasse"><figcaption><b>Weitergedacht.</b> Aufstockung 8², Studie, ungebaut</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="vortraege"><div class="wrap">
+  <div class="k rv">Forschung, Lehre, Vorträge</div>
+  <h2 class="rv">Talks</h2>
+  <p class="lead rv">Frisch gekocht statt aufgewärmt: frei sprechen, auf das Publikum reagieren und gemeinsam weiterdenken. Vorträge, Lectures, Conferenze.</p>
+  <div class="talks" id="talks"></div>
+  <div class="more" id="more"></div>
+</div></section>
+
+<section class="band" id="stimmen"><div class="wrap">
+  <div class="voice">
+    <div class="ph rv"><img src="img/ott-1.jpg" alt="Inhouse Schulung bei ott_architekten, Marco Iannelli am Beamer"><img src="img/ott-2.jpg" alt="Team von ott_architekten an den Arbeitsplätzen während der Schulung"></div>
+    <div>
+      <div class="k rv">Stimmen</div>
+      <blockquote class="rv">„vielen dank an marco iannelli, der uns und unsere vectorworks skills schon seit jahren auf den neuesten stand bringt. sehr beeindruckt waren wir von den möglichkeiten durch KI.“<footer>ott_architekten, Inhouse CAD Schulung, Instagram, 15. April 2026</footer></blockquote>
+    </div>
+  </div>
+  <div class="k" style="margin-top:40px">Erfahrung</div><ol class="exp" id="exp"></ol>
+  <p class="small" style="margin-top:14px">Auswahl. Genannt sind Tätigkeiten von Marco Iannelli, keine Partnerschaften.</p>
+</div></section>
+
+<section class="band" id="angebot"><div class="wrap">
+  <div class="k rv">Angebot</div>
+  <h2 class="rv">Was Sie erhalten.</h2>
+  <p class="lead rv">Strategie für die Richtung. Praxis für den Alltag. Impuls für neue Gedanken.</p>
+  <div id="offer"></div>
+  <div class="contact rv" id="kontakt">
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:6px">Der erste Schritt: ein Gespräch.</h2>
+      <p class="small">30 Minuten, unverbindlich. Persönlich oder online. Preise und Umfang im Detail nennt das schriftliche Angebot.</p>
+    </div>
+    <div>
+      <p><b>Marco Iannelli, Architekt</b><br><span>M 0176 20 22 69 77</span> · <span>T 07171 90 81 83 6</span><br><a href="mailto:iannellim@gmail.com">iannellim@gmail.com</a> · <a href="https://www.2n2l.de">www.2n2l.de</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="end">M A R C O &nbsp; I A N N E L L I · Odenwaldstr. 8, 73527 Schwäbisch Gmünd · Bottega alla pari</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* Hell und dunkel */
+const tt=document.getElementById('tt');const setT=v=>{document.documentElement.dataset.theme=v;tt.textContent=v==='dark'?'Hell':'Dunkel';try{localStorage.setItem('bottega-theme',v)}catch(e){}};
+setT(document.documentElement.dataset.theme||'dark');tt.onclick=()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* Logo: Linien, Schwarm, Schrift */
+const D='1995,448,9.0;1946,449,7.5;1904,453,6.8;1864,460,5.6;1829,470,4.9;1798,480,4.3;1771,490,3.7;1746,501,3.6;1995,516,9.1;1947,516,8.4;1724,512,3.2;1904,518,7.7;1864,524,6.4;1704,524,2.8;1830,530,5.5;1685,535,2.9;1798,537,5.0;1770,544,4.4;1666,546,2.6;1746,553,3.7;1648,558,2.3;1724,560,3.6;1632,568,2.4;1704,569,3.2;1684,578,3.3;1995,584,9.3;1948,584,8.5;1617,579,2.1;1904,586,7.9;1865,588,6.4;1666,586,2.6;1604,588,2.1;1830,592,5.9;1798,596,5.4;1648,594,2.3;1592,596,1.9;1771,600,4.8;1582,603,2.0;1632,604,2.4;1746,605,3.9;1724,610,3.7;1573,610,2.0;1617,611,2.1;1704,616,3.3;1564,616,1.9;1604,618,2.0;1685,621,3.1;1556,622,2.0;1593,624,2.2;1666,627,2.9;1548,628,2.0;1583,630,1.8;1648,633,2.3;1540,634,1.9;1573,635,2.0;1632,638,2.3;1534,638,1.8;1565,640,2.0;1618,643,2.3;1527,644,1.8;1557,644,2.0;1948,652,8.5;1995,653,9.1;1904,653,8.2;1521,648,2.0;1604,648,2.3;1549,648,1.7;1865,654,6.9;1830,655,6.1;1516,652,1.8;1593,652,2.1;1798,656,5.6;1542,652,1.8;1771,657,5.0;1510,656,1.6;1583,656,1.8;1534,656,1.9;1746,659,4.1;1506,658,1.4;1573,659,2.0;1724,662,3.8;1527,661,2.0;1502,662,2.0;1565,662,2.1;1704,664,3.2;1520,664,1.7;1557,665,2.0;1497,666,1.8;1684,667,2.9;1515,668,1.8;1549,668,2.0;1666,669,2.9;1442,669,1.4;1491,670,1.6;1542,671,2.0;1648,672,2.6;1446,671,1.3;1509,672,1.6;1486,672,1.8;1450,672,1.2;1534,674,2.0;1632,674,2.5;1502,674,1.8;1481,676,1.5;1528,676,2.1;1617,676,2.3;1497,676,1.4;1492,679,2.0;1521,679,2.0;1604,679,2.3;1466,680,1.2;1592,682,2.3;1486,682,2.3;1515,682,1.9;1581,683,2.0;1509,684,2.0;1568,686,2.0;1504,686,1.6;1488,687,1.5;1498,690,2.4;1558,689,2.0;1550,691,1.8;1540,692,1.6;1534,694,2.0;1498,694,1.2;1528,696,2.0;1494,698,1.6;1520,698,2.3;1513,700,2.6;1506,702,2.5;1604,712,2.3;1616,712,2.5;1632,712,2.6;1648,712,2.7;1666,713,3.0;1684,713,3.1;1704,714,3.5;1724,714,4.0;1746,714,4.2;1486,712,1.2;1580,713,2.1;1592,713,2.3;1771,716,4.8;1995,720,9.0;1569,714,2.0;1798,717,5.4;1830,718,6.1;1866,718,6.7;1904,720,8.0;1948,720,8.5;1541,715,2.0;1548,714,1.7;1559,715,2.0;1533,716,2.2;1520,717,2.3;1527,717,2.0;1505,718,2.3;1512,718,2.3;1492,720,2.8;1499,719,2.3;1487,721,2.3;1452,730,1.2;1444,736,3.4;1452,736,2.1;1458,736,2.0;1463,736,2.0;1469,736,1.8;1475,736,1.8;1480,737,1.8;1486,737,1.7;1492,738,1.7;1498,738,1.8;1504,738,1.6;1512,739,1.8;1518,740,1.7;1526,740,1.6;1532,741,1.7;1540,742,1.8;1550,742,1.6;1558,744,1.8;1569,745,2.0;1580,746,2.0;1442,747,1.8;1446,748,1.6;1592,748,2.0;1452,748,1.5;1604,749,2.0;1458,750,1.6;1463,750,1.5;1617,751,2.0;1469,751,1.2;1474,752,1.8;1632,752,2.3;1441,753,1.2;1447,753,1.2;1480,754,1.5;1648,755,2.7;1486,754,1.7;1492,756,1.7;1498,757,1.7;1665,758,2.9;1442,758,1.5;1504,758,1.8;1684,760,3.1;1446,760,1.5;1511,760,1.4;1452,761,1.4;1518,762,1.7;1704,764,3.4;1458,762,1.5;1462,764,1.6;1441,764,1.4;1526,764,1.7;1724,767,3.9;1468,765,1.4;1474,766,1.5;1447,768,1.2;1532,768,1.9;1480,768,1.8;1747,771,3.9;1441,769,1.2;1452,769,1.4;1486,770,1.8;1540,771,2.0;1457,771,1.2;1462,771,1.2;1492,772,1.7;1772,775,4.5;1441,774,1.4;1467,773,1.2;1498,774,1.6;1549,774,1.8;1798,778,5.3;1446,776,1.5;1473,775,1.2;1504,776,1.6;1559,776,1.9;1452,777,1.4;1479,777,1.2;1512,778,1.7;1570,778,1.8;1829,782,5.9;1457,778,1.4;1463,779,1.2;1866,785,6.7;1441,780,1.4;1520,780,1.7;1580,781,2.2;1468,781,1.2;1905,788,7.9;1995,790,9.3;1447,782,1.2;1948,790,8.5;1474,783,1.4;1528,784,1.6;1591,784,2.1;1452,784,1.2;1457,785,1.2;1480,785,1.4;1486,786,1.8;1604,787,2.3;1442,788,1.5;1463,787,1.2;1492,788,1.8;1447,789,1.2;1498,789,1.4;1616,790,2.5;1451,790,1.3;1504,791,1.4;1509,792,1.4;1457,793,1.2;1480,793,1.4;1631,794,2.4;1461,794,1.2;1515,794,1.4;1521,796,1.5;1466,796,1.2;1471,797,1.2;1647,798,2.8;1527,798,1.4;1476,800,1.3;1533,800,1.6;1481,802,1.3;1665,803,3.0;1540,802,1.6;1485,804,1.2;1550,806,1.9;1491,806,1.4;1684,809,3.0;1558,809,1.8;1497,809,1.2;1502,811,1.3;1569,812,1.8;1704,815,3.3;1508,814,1.5;1514,816,1.5;1580,816,1.9;1724,820,3.8;1520,820,1.5;1591,821,2.1;1526,823,1.4;1604,825,2.1;1532,826,1.7;1746,828,3.8;1540,830,1.5;1616,830,2.3;1770,834,4.5;1550,834,1.6;1631,836,2.3;1798,841,5.3;1558,840,1.8;1648,842,2.6;1830,846,5.7;1569,846,1.8;1866,852,6.4;1666,850,2.6;1580,851,1.7;1904,856,7.5;1995,858,9.2;1948,858,8.3;1592,856,1.8;1684,858,2.8;1599,861,1.2;1704,866,3.2;1614,868,1.9;1724,874,3.4;1628,876,2.0;1746,885,3.8;1646,884,2.0;1771,894,4.4;1663,893,2.1;1798,904,4.9;1682,903,2.3;1830,912,5.4;1704,912,2.3;1866,920,6.1;1906,926,7.4;1995,928,8.9;1948,928,8.1'.split(';').map(s=>s.split(',').map(Number));
+const G=document.getElementById('dots');
+G.innerHTML=D.map(([x,y,r])=>`<circle class="dt" cx="${x}" cy="${y}" r="${r}"/>`).join('');
+const dots=[...G.children];
+const rects={L:document.getElementById('rL'),A:document.getElementById('rA')};
+const pen=document.getElementById('penB');const penAt=X=>pen.setAttribute('transform',`translate(${X-945} 0)`);
+/* Bottega: Buchstabe für Buchstabe, mit kleinen Pausen wie beim Schreiben */
+const LET=[60,395,548,640,728,872,990,1330];
+let wTok=0;
+const write=t0=>{const tok=++wTok;const segs=[];let t=t0;for(let i=0;i<LET.length-1;i++){const d=(LET[i+1]-LET[i])*2.1+120;segs.push([t,t+d,LET[i],LET[i+1]]);t+=d+(i===0?40:110)}
+  const st=performance.now();const f=n=>{if(tok!==wTok)return;const el=n-st;let X=LET[0];for(const[a,b,x0,x1]of segs){if(el>=b)X=x1;else if(el>a){const k=(el-a)/(b-a),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;X=x0+(x1-x0)*e;break}else break}
+  penAt(X);if(el<t)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const wipe=(r,x0,x1,t0,dur)=>new Promise(res=>{const st=performance.now()+t0;const f=n=>{const k=Math.max(0,Math.min(1,(n-st)/dur));const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;r.setAttribute('width',x0+(x1-x0)*e);if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+const play=()=>{
+  if(reduce){penAt(1600);return}
+  Object.values(rects).forEach(r=>r.setAttribute('width',0));penAt(-200);
+  dots.forEach(c=>{c.style.transition='none';c.style.opacity=0;c.style.transform=`translate(${(Math.random()-.2)*900}px,${(Math.random()-.5)*900}px)`});
+  wipe(rects.L,0,1520,100,1700);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    dots.forEach(c=>{const x=+c.getAttribute('cx');c.style.transition='';c.style.transitionDelay=(1.4+(x-1440)/700+Math.random()*.3).toFixed(2)+'s';c.style.opacity=1;c.style.transform='translate(0,0)'});
+  }));
+  wipe(rects.L,1520,2020,1800,400);
+  wipe(rects.A,0,960,2700,1500);
+  write(4300);
+};
+play();
+document.getElementById('logo').addEventListener('click',play);
+
+/* Galerie */
+const g=[['panton-chair','Panton Chair','panton-chair'],['fussball','Fußball','fußball'],['landschaftsatrium','Landschaftsatrium','landschaftsatrium'],['kunsthaus-graz','Kunsthaus Graz','kunsthaus-graz'],['verhuellter-reichstag','Verhüllter Reichstag','verhüllter-reichstag'],['ueberdachung','Überdachung','überdachung'],['lords-cricket-ground','Lord’s Cricket Ground','lords-cricket-ground'],['heizkoerper','Heizkörper','heizkörper']];
+const gal=document.getElementById('gal');
+gal.innerHTML=g.map(([f,t,u])=>`<a href="https://www.2n2l.de/bottega/${encodeURIComponent(u)}/"><img loading="lazy" src="img/${f}.jpg" alt="${t}, 3D Modell"><span>${t}</span></a>`).join('');
+const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+14;gal.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* Vorträge mit Bildern */
+const t=[
+ ['vortrag-2016.jpg','Haus der Wirtschaft, Stuttgart · 2016','Vortrag 2016','Vortrag im Jahr, in dem das Leitbild Pinsel und Muse entstand.',[]],
+ ['talk-tutto-torna.jpg','Park Ridge, Chicago · Kalo Foundation · 18.11.2026','Tutto torna','Online Vortrag im ehemaligen Atelier von Alfonso Iannelli: Guerilla Domus, Projective Fiction und die Frage, wie KI und Handwerk zusammen denken.',[]],
+ ['talk-gastvortrag.jpg','Politecnico di Milano · November 2026','Hand, Formula, Prompt','Gastvortrag mit Guerilla Domus als Fallstudie: Wer das Denken auslagert, verlernt es.',[]],
+ ['talk-illumination.jpg','Johanniskirche Schwäbisch Gmünd · 18.09.2026','Illumination','Eröffnung der Einzelausstellung Guerilla Domus.',[]],
+ ['talk-bim-praxis.jpg','Vectorworks','BIM in der Praxis','Vortrag für Vectorworks Anwender.',[]]
+];
+document.getElementById('talks').innerHTML=t.map(([i,d,h,p,l],n)=>`<div class="talk rv${n?'':' lead'}"><img loading="lazy" src="img/${i}" alt="${h}"><div class="tx"><div class="k">${d}</div><h3>${h}</h3><p>${p}</p>${l.map(([a,u])=>`<a class="l" href="${u}">${a} ↗</a>`).join('')}</div></div>`).join('');
+const m=[
+ ['Januar 2026','Webinar „KI in Vectorworks 2026“','Mit Frank Sänger (ComputerWorks), 3.000 Anmeldungen.',[['YouTube','https://www.youtube.com/watch?v=e5R91f5kzbg'],['Vimeo','https://vimeo.com/1159233627'],['Nachbericht','https://www.vectorworks.de/news/so-veraendert-kuenstliche-intelligenz-die-planung']]],
+ ['September 2026','Vectorworks Education Days','Vortrag: KI im Entwurfsprozess.',[]],
+ ['seit 2025','HFT Stuttgart','Angewandte Forschung Digitales Planen und Bauen, Projekt Eco-Box. Lehrauftrag Digitale Werkzeuge.',[]],
+ ['laufend','bim STANDARD, Module 3 und 4','Dozent für Informationskoordination und Informationsmanagement.',[['Referentenseite','https://bimstandard.de/referent/marco-iannelli/']]]
+];
+document.getElementById('more').innerHTML=m.map(([d,h,p,l])=>`<div class="rv"><div class="k">${d}</div><b>${h}</b><p class="small" style="margin:2px 0 4px">${p}</p>${l.map(([a,u])=>`<a class="small" style="margin-right:14px" href="${u}">${a} ↗</a>`).join('')}</div>`).join('');
+
+/* Erfahrung */
+const x=[
+ ['2007','HG Merz, Stuttgart','Neues Porsche Museum: Ausstellungs und Detailplanung mit Vectorworks, darunter die Nische mit dem Werk von Arman. Schon damals Gestaltung in 3D.'],
+ ['2010','ComputerWorks, Vectorworks','Produktmanagement CAD 2010/11, Werkzeuge spezifiziert. Später Aufbau und Training des BIM Professional Programms.'],
+ ['2011','Fachbuch „Vectorworks Architektur“, Springer','Mitarbeit: Modell eines Hauses der Weissenhofsiedlung.'],
+ ['2012','Gaus Architekten, Göppingen','Schulung und Begleitung, seit 2012.'],
+ ['2016','Ott Architekten','Langjähriger Kunde, seit rund zehn Jahren.'],
+ ['2017','Atelier Brückner, Stuttgart','Workshops zur Einführung von Vectorworks und BIM für das Team am Grand Egyptian Museum, einem der größten Museen der Welt. Unterstützt, die Exponate intelligent mit Datenbanken zu verknüpfen, um die Ausstellungsgestaltung zu optimieren. Im Auftrag von Freiraum Stuttgart.'],
+ ['2019','Sonnentag Architektur, Schwäbisch Gmünd','Leitung BIM und digitale Planung, seit 2026 Prokurist, Art Director und Head of AI. Zuvor Schulungskunde.'],
+ ['2020','Vectorworks Tutorial „Architektur-BIM“','Lehrheft des Herstellers, Beispielprojekt: das eigene Wohnhaus.'],
+ ['2024','Qualifikation','BIM Professional, TU München · Practitioner openBIM Coordination, buildingSMART und VDI.'],
+ ['2026','Chaos · CG Connect Hero','Artikel und Renderings · <a href="https://cgconnect.chaos.com/members/75731-marco-iannelli">Profil ansehen ↗</a>']
+];
+const ex=document.getElementById('exp');
+ex.innerHTML=x.map(([y,a,b])=>`<li><b>${y}</b><div><span class="h">${a}</span><span>${b}</span></div></li>`).join('');
+const eio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');eio.unobserve(e.target)}}),{threshold:.3,rootMargin:'0px 0px -8% 0px'});
+[...ex.children].forEach(li=>reduce?li.classList.add('in'):eio.observe(li));
+const grow=()=>{const r=ex.getBoundingClientRect(),v=innerHeight*.75;ex.style.setProperty('--p',Math.max(0,Math.min(1,(v-r.top)/r.height)))};
+if(reduce)ex.style.setProperty('--p',1);else{addEventListener('scroll',grow,{passive:true});grow()}
+
+/* Angebot */
+const o=[
+ ['Strategie',[['A','BIM for Design','Wechseln, auslagern oder weiterentwickeln? Die Standortbestimmung beantwortet die Frage vom Entwurf aus.',['Landkarte der Werkzeuge und Schnittstellen','Bewertung der Wege nach offenen Kriterien','Empfehlung und Vorschlag für ein Pilotprojekt']],
+  ['B','Sparring','Begleitung für Büroleitung, Entwurfsleitung und BIM Verantwortliche.',['Klärung strategischer Fragen','Bewertung bestehender Prozesse','priorisierte Handlungsempfehlungen']]]],
+ ['Praxis',[['C','Inhouse Werkstatt','Ein Tag im Büro, an einer realen Planungsfrage des Teams.',['gemeinsames Erproben digitaler Methoden','Dokumentation der Ergebnisse','Empfehlungen für die nächsten Schritte']],
+  ['D','Training und Werkzeuge','Vectorworks, BIM, Visualisierung und KI nach Stand des Teams. Dazu kleine Werkzeuge nach Maß.',['Methode statt Funktionsliste','Inhalte nach Stand und Ziel des Büros','auf Wunsch ein beschriebenes, getestetes Werkzeug']]]],
+ ['Impuls',[['E','Vortrag und Impuls','Architektur, KI und Entwurf. Auf Deutsch, Italienisch oder Englisch.',['Thema und Format passend zu Anlass und Publikum','Vortrag mit Diskussion','Vorbereitung und Nachbereitung inklusive']],
+  ['F','Entwurfslabor','Kreative Workshops mit KI, experimentelle Entwurfsformate, Hackathons.',['eine konkrete Aufgabe statt einer Bilderflut','Ergebnisse, die weitergedacht werden können','Dokumentation']]]]
+];
+document.getElementById('offer').innerHTML=o.map(([gname,items],gi)=>`<div class="grp rv">${gname}</div><div class="offer">${items.map(([l,h,p,li])=>`<div class="rv"><div class="rule${gi===2?' g':''}"></div><h3><span>${l}</span>${h}</h3><p>${p}</p><ul>${li.map(z=>`<li>${z}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
+
+/* Bilder: Zoom beim Überfahren */
+document.querySelectorAll('figure img,.gal img,.talk img,.ph img').forEach(i=>{if(i.parentElement.classList.contains('zw'))return;const w=document.createElement('span');w.className='zw';i.replaceWith(w);w.appendChild(i);if(i.closest('.talk')&&!i.closest('.lead'))w.style.marginBottom='12px'});
+
+/* Zahlen und Einblenden */
+const fmt=(v,f)=>f?v.toLocaleString('de-DE'):String(v);
+const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'',f=el.dataset.f,st=n>1000&&n<3000?n-16:0,t0=performance.now(),dur=1400;const fr=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(st+(n-st)*e),f)+(k===1?s:'');if(k<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const b=e.target.querySelector('b[data-n]');if(b&&!reduce)count(b);io.unobserve(e.target)})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+/* Einbettung in Jimdo: Höhe und Sprungmarken an die Elternseite melden */
+if(window.parent!==window){
+  const send=()=>parent.postMessage({bottegaHeight:document.documentElement.scrollHeight},'*');
+  new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();parent.postMessage({bottegaScroll:t.getBoundingClientRect().top+scrollY-10},'*')}));
+  document.querySelector('nav.top').style.position='relative';
+}
+}
+</script>
+</body>
+</html>
