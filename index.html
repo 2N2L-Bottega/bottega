@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="de" href="https://2n2l-bottega.github.io/bottega/"><link rel="alternate" hreflang="it" href="https://2n2l-bottega.github.io/bottega/it.html"><link rel="alternate" hreflang="en" href="https://2n2l-bottega.github.io/bottega/en.html"><link rel="alternate" hreflang="pt" href="https://2n2l-bottega.github.io/bottega/pt.html">
 <title>Bottega alla pari</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("bottega-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +163,7 @@ nav.top .nl{display:flex;gap:20px;align-items:center}
  nav.top .nl{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,18px) 14px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 30px -24px rgba(0,0,0,.5)}
  nav.top .nl.open{opacity:1;transform:none;pointer-events:auto}
  nav.top .nl a{padding:13px 0;border-top:1px solid var(--line);font-size:16px}nav.top .nl a:first-child{border-top:0}}
+.lang a{color:inherit;text-decoration:none;opacity:.55;border-bottom:1px solid transparent;transition:opacity .2s}.lang a:hover{opacity:1}.lang a[aria-current]{opacity:1;font-weight:500;border-bottom-color:currentColor}
 </style>
 </head>
 <body>
@@ -204,7 +206,7 @@ nav.top .nl{display:flex;gap:20px;align-items:center}
     </div>
     <div>
       <p><b>Marco Iannelli, Architekt.</b> Seit 2010 an der Schnittstelle von Software und Architekturpraxis.</p>
-      <p class="small">Deutsch · Italiano · English</p>
+      <p class="small lang"><a href="index.html" hreflang="de" lang="de" aria-current="true">Deutsch</a> · <a href="it.html" hreflang="it" lang="it">Italiano</a> · <a href="en.html" hreflang="en" lang="en">English</a> · <a href="pt.html" hreflang="pt" lang="pt">Português</a></p>
       <a class="btn f" href="#kontakt">Gespräch vereinbaren</a><a class="btn" href="#angebot">Angebot</a>
     </div>
   </div>
@@ -476,7 +478,7 @@ const o=[
   ['B','Sparring','Begleitung für Büroleitung, Entwurfsleitung und BIM Verantwortliche.',['Klärung strategischer Fragen','Bewertung bestehender Prozesse','priorisierte Handlungsempfehlungen']]]],
  ['Praxis',[['C','Inhouse Werkstatt','Ein Tag im Büro, an einer realen Planungsfrage des Teams.',['gemeinsames Erproben digitaler Methoden','Dokumentation der Ergebnisse','Empfehlungen für die nächsten Schritte']],
   ['D','Training und Werkzeuge','Vectorworks, BIM, Visualisierung und KI nach Stand des Teams. Dazu kleine Werkzeuge nach Maß.',['Methode statt Funktionsliste','Inhalte nach Stand und Ziel des Büros','auf Wunsch ein beschriebenes, getestetes Werkzeug']]]],
- ['Impuls',[['E','Vortrag und Impuls','Architektur, KI und Entwurf. Auf Deutsch, Italienisch oder Englisch.',['Thema und Format passend zu Anlass und Publikum','Vortrag mit Diskussion','Vorbereitung und Nachbereitung inklusive']],
+ ['Impuls',[['E','Vortrag und Impuls','Architektur, KI und Entwurf. Auf Deutsch, Italienisch, Englisch oder Portugiesisch.',['Thema und Format passend zu Anlass und Publikum','Vortrag mit Diskussion','Vorbereitung und Nachbereitung inklusive']],
   ['F','Entwurfslabor','Kreative Workshops mit KI, experimentelle Entwurfsformate, Hackathons.',['eine konkrete Aufgabe statt einer Bilderflut','Ergebnisse, die weitergedacht werden können','Dokumentation']]]]
 ];
 document.getElementById('offer').innerHTML=o.map(([gname,items],gi)=>`<div class="grp rv">${gname}</div><div class="offer">${items.map(([l,h,p,li])=>`<div class="rv"><div class="rule${gi===2?' g':''}"></div><h3><span>${l}</span>${h}</h3><p>${p}</p><ul>${li.map(z=>`<li>${z}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
