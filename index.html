@@ -107,7 +107,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .more div{padding:14px 0;border-top:1px solid var(--line)}
 /* Stimmen und Erfahrung */
 .house{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px;margin-top:40px}.house .big{grid-column:span 2;grid-row:span 2}.house .wide{grid-column:1/-1}.house .wide img{aspect-ratio:auto}
-.house .vw img{background:#fff}.house .auf img{aspect-ratio:21/9;object-position:center 60%}.house .span2{grid-column:span 2}.house .span2 img{aspect-ratio:2/1}
+.house .vw img{background:#fff}.house .auf img{aspect-ratio:21/9;object-position:center 60%}.house .vw img{background:#fff}.house .auf img{aspect-ratio:21/9;object-position:center 60%}.house .span2{grid-column:span 2}.house .span2 img{aspect-ratio:2/1}
 .house .tall{grid-row:span 2;display:flex;flex-direction:column}.house .tall .zw{flex:1}.house .tall img{aspect-ratio:auto;height:100%;object-fit:cover;object-position:top}
 .sign{margin:34px 0 30px}
 .street{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s cubic-bezier(.6,.1,.3,1) .2s}
@@ -149,19 +149,30 @@ footer.end{padding:28px max(5vw,18px);font-size:13px;color:var(--mute);border-to
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:900px){.tools,.voice,.hero .cols,.contact,.talk.lead{grid-template-columns:minmax(0,1fr)}.talks{grid-template-columns:repeat(2,minmax(0,1fr))}.talk.lead .zw{grid-row:auto;margin-bottom:12px}.time,.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
-@media (max-width:600px){.exp li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.exp::before,.exp::after{left:calc(3.6em + 1px)}.exp li::before{left:calc(3.6em - 6px)}.house{grid-template-columns:minmax(0,1fr)}.house .big,.house .tall,.house .vw img{background:#fff}.house .auf img{aspect-ratio:21/9;object-position:center 60%}.house .span2{grid-column:auto;grid-row:auto}.dwg,.triad{grid-template-columns:minmax(0,1fr)}.signrow{flex-direction:column;align-items:flex-start}.sculpt{grid-template-columns:minmax(0,1fr)}body{font-size:15.5px}.three,.prin,.two,.tut,.talks,.more,.exp,.offer,.nums{grid-template-columns:minmax(0,1fr)}.time,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top a.o{display:none}}
+@media (max-width:600px){.exp li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.exp::before,.exp::after{left:calc(3.6em + 1px)}.exp li::before{left:calc(3.6em - 6px)}.house{grid-template-columns:minmax(0,1fr)}.house .big,.house .tall,.house .span2{grid-column:auto;grid-row:auto}.dwg,.triad{grid-template-columns:minmax(0,1fr)}.signrow{flex-direction:column;align-items:flex-start}.sculpt{grid-template-columns:minmax(0,1fr)}body{font-size:15.5px}.three,.prin,.two,.tut,.talks,.more,.exp,.offer,.nums{grid-template-columns:minmax(0,1fr)}.time,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+nav.top .nl{display:flex;gap:20px;align-items:center}
+.mb{display:none;width:40px;height:36px;border:1.5px solid var(--ink);background:none;cursor:pointer;padding:0 9px;flex-direction:column;justify-content:center;gap:5px}
+.mb span{display:block;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .3s ease}
+.mb[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.mb[aria-expanded=true] span:nth-child(2){opacity:0}.mb[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media (max-width:820px){nav.top{overflow:visible;gap:10px}.mb{display:flex}
+ nav.top .nl{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,18px) 14px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 30px -24px rgba(0,0,0,.5)}
+ nav.top .nl.open{opacity:1;transform:none;pointer-events:auto}
+ nav.top .nl a{padding:13px 0;border-top:1px solid var(--line);font-size:16px}nav.top .nl a:first-child{border-top:0}}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="Abschnitte">
   <b>Bottega alla pari</b>
-  <a href="#haltung">Haltung</a>
-  <a class="o" href="#methode">Methode</a>
-  <a class="o" href="#form">Form &amp; Function</a>
-  <a class="o" href="#tutorial">Tutorial</a>
-  <a href="#vortraege">Vorträge</a>
-  <a href="#angebot">Angebot</a>
+  <div class="nl" id="nl">
+    <a href="#haltung">Haltung</a>
+    <a href="#methode">Methode</a>
+    <a href="#form">Form &amp; Function</a>
+    <a href="#tutorial">Tutorial</a>
+    <a href="#vortraege">Vorträge</a>
+    <a href="#angebot">Angebot</a>
+  </div>
   <button type="button" id="tt" class="tt" aria-label="Hell oder dunkel umschalten">Hell</button>
+  <button type="button" id="mb" class="mb" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nl"><span></span><span></span><span></span></button>
 </nav>
 
 <header class="hero"><div class="wrap">
@@ -474,6 +485,12 @@ const fmt=(v,f)=>f?v.toLocaleString('de-DE'):String(v);
 const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'',f=el.dataset.f,st=n>1000&&n<3000?n-16:0,t0=performance.now(),dur=1400;const fr=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(st+(n-st)*e),f)+(k===1?s:'');if(k<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const b=e.target.querySelector('b[data-n]');if(b&&!reduce)count(b);io.unobserve(e.target)})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+const mb=document.getElementById('mb'),nl=document.getElementById('nl');
+const setMenu=o=>{nl.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')};
+mb.addEventListener('click',()=>setMenu(!nl.classList.contains('open')));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 /* Einbettung in Jimdo: Höhe und Sprungmarken an die Elternseite melden */
 if(window.parent!==window){
