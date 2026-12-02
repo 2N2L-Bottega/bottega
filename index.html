@@ -76,6 +76,9 @@ nav.top a{text-decoration:none;padding:10px 0}
 .tl li{display:grid;grid-template-columns:15em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:3px solid var(--grey);font-size:clamp(18px,1.7vw,22px);line-height:1.45;font-weight:300}
 blockquote footer{font-size:14px;color:var(--mute);margin-top:8px;font-weight:400}
+blockquote.rv{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.55,.05,.25,1)}
+blockquote.rv.in{clip-path:inset(0 0 0 0)}
+blockquote.rv footer{opacity:0;transition:opacity .8s ease 1.5s}blockquote.rv.in footer{opacity:1}
 /* Methode */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 figure{margin:0}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--card)}
@@ -147,7 +150,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 footer.end{padding:28px max(5vw,18px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}blockquote.rv{clip-path:none}blockquote.rv footer{opacity:1}html{scroll-behavior:auto}}
 @media (max-width:900px){.tools,.voice,.hero .cols,.contact,.talk.lead{grid-template-columns:minmax(0,1fr)}.talks{grid-template-columns:repeat(2,minmax(0,1fr))}.talk.lead .zw{grid-row:auto;margin-bottom:12px}.time,.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
 @media (max-width:600px){.exp li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.exp::before,.exp::after{left:calc(3.6em + 1px)}.exp li::before{left:calc(3.6em - 6px)}.house{grid-template-columns:minmax(0,1fr)}.house .big,.house .tall,.house .span2{grid-column:auto;grid-row:auto}.dwg,.triad{grid-template-columns:minmax(0,1fr)}.signrow{flex-direction:column;align-items:flex-start}.sculpt{grid-template-columns:minmax(0,1fr)}body{font-size:15.5px}.three,.prin,.two,.tut,.talks,.more,.exp,.offer,.nums{grid-template-columns:minmax(0,1fr)}.time,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 nav.top .nl{display:flex;gap:20px;align-items:center}
