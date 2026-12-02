@@ -421,12 +421,12 @@ gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1
 /* Vorträge mit Bildern */
 const t=[
  ['vortrag-2016.jpg','Haus der Wirtschaft, Stuttgart · 2016','Vortrag 2016','Vortrag im Jahr, in dem das Leitbild Pinsel und Muse entstand.',[]],
- ['talk-tutto-torna.jpg','Park Ridge, Chicago · Kalo Foundation · 18.11.2026','Tutto torna','Online Vortrag im ehemaligen Atelier von Alfonso Iannelli: Guerilla Domus, Projective Fiction und die Frage, wie KI und Handwerk zusammen denken.',[]],
+ ['talk-tutto-torna.jpg','Park Ridge, Chicago · Kalo Foundation · 18.11.2026','Tutto torna','Online Vortrag im ehemaligen Atelier von Alfonso Iannelli: Guerilla Domus, Projective Fiction und die Frage, wie KI und Handwerk zusammen denken.',[['Auf YouTube ansehen','https://youtu.be/Skxf2x9Gj_c']]],
  ['talk-gastvortrag.jpg','Politecnico di Milano · November 2026','Hand, Formula, Prompt','Gastvortrag mit Guerilla Domus als Fallstudie: Wer das Denken auslagert, verlernt es.',[]],
  ['talk-illumination.jpg','Johanniskirche Schwäbisch Gmünd · 18.09.2026','Illumination','Eröffnung der Einzelausstellung Guerilla Domus.',[]],
  ['talk-bim-praxis.jpg','Vectorworks','BIM in der Praxis','Vortrag für Vectorworks Anwender.',[]]
 ];
-document.getElementById('talks').innerHTML=t.map(([i,d,h,p,l],n)=>`<div class="talk rv${n?'':' lead'}"><img loading="lazy" src="img/${i}" alt="${h}"><div class="tx"><div class="k">${d}</div><h3>${h}</h3><p>${p}</p>${l.map(([a,u])=>`<a class="l" href="${u}">${a} ↗</a>`).join('')}</div></div>`).join('');
+document.getElementById('talks').innerHTML=t.map(([i,d,h,p,l],n)=>`<div class="talk rv${n?'':' lead'}">${l.length?`<a href="${l[0][1]}">`:""}<img loading="lazy" src="img/${i}" alt="${h}">${l.length?"</a>":""}<div class="tx"><div class="k">${d}</div><h3>${h}</h3><p>${p}</p>${l.map(([a,u])=>`<a class="l" href="${u}">${a} ↗</a>`).join('')}</div></div>`).join('');
 const m=[
  ['Januar 2026','Webinar „KI in Vectorworks 2026“','Mit Frank Sänger (ComputerWorks), 3.000 Anmeldungen.',[['YouTube','https://www.youtube.com/watch?v=e5R91f5kzbg'],['Vimeo','https://vimeo.com/1159233627'],['Nachbericht','https://www.vectorworks.de/news/so-veraendert-kuenstliche-intelligenz-die-planung']]],
  ['September 2026','Vectorworks Education Days','Vortrag: KI im Entwurfsprozess.',[]],
@@ -474,6 +474,7 @@ const fmt=(v,f)=>f?v.toLocaleString('de-DE'):String(v);
 const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'',f=el.dataset.f,st=n>1000&&n<3000?n-16:0,t0=performance.now(),dur=1400;const fr=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(st+(n-st)*e),f)+(k===1?s:'');if(k<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const b=e.target.querySelector('b[data-n]');if(b&&!reduce)count(b);io.unobserve(e.target)})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 /* Einbettung in Jimdo: Höhe und Sprungmarken an die Elternseite melden */
 if(window.parent!==window){
   const send=()=>parent.postMessage({bottegaHeight:document.documentElement.scrollHeight},'*');
