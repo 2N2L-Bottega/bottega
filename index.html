@@ -107,7 +107,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .more div{padding:14px 0;border-top:1px solid var(--line)}
 /* Stimmen und Erfahrung */
 .house{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px;margin-top:40px}.house .big{grid-column:span 2;grid-row:span 2}.house .wide{grid-column:1/-1}.house .wide img{aspect-ratio:auto}
-.house .vw img{aspect-ratio:auto;background:#fff}.house .span2{grid-column:span 2}.house .span2 img{aspect-ratio:2/1}
+.house .vw img{background:#fff}.house .auf img{aspect-ratio:21/9;object-position:center 60%}.house .span2{grid-column:span 2}.house .span2 img{aspect-ratio:2/1}
 .house .tall{grid-row:span 2;display:flex;flex-direction:column}.house .tall .zw{flex:1}.house .tall img{aspect-ratio:auto;height:100%;object-fit:cover;object-position:top}
 .sign{margin:34px 0 30px}
 .street{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s cubic-bezier(.6,.1,.3,1) .2s}
@@ -149,7 +149,7 @@ footer.end{padding:28px max(5vw,18px);font-size:13px;color:var(--mute);border-to
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:900px){.tools,.voice,.hero .cols,.contact,.talk.lead{grid-template-columns:minmax(0,1fr)}.talks{grid-template-columns:repeat(2,minmax(0,1fr))}.talk.lead .zw{grid-row:auto;margin-bottom:12px}.time,.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
-@media (max-width:600px){.exp li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.exp::before,.exp::after{left:calc(3.6em + 1px)}.exp li::before{left:calc(3.6em - 6px)}.house{grid-template-columns:minmax(0,1fr)}.house .big,.house .tall,.house .vw img{aspect-ratio:auto;background:#fff}.house .span2{grid-column:auto;grid-row:auto}.dwg,.triad{grid-template-columns:minmax(0,1fr)}.signrow{flex-direction:column;align-items:flex-start}.sculpt{grid-template-columns:minmax(0,1fr)}body{font-size:15.5px}.three,.prin,.two,.tut,.talks,.more,.exp,.offer,.nums{grid-template-columns:minmax(0,1fr)}.time,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top a.o{display:none}}
+@media (max-width:600px){.exp li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.exp::before,.exp::after{left:calc(3.6em + 1px)}.exp li::before{left:calc(3.6em - 6px)}.house{grid-template-columns:minmax(0,1fr)}.house .big,.house .tall,.house .vw img{background:#fff}.house .auf img{aspect-ratio:21/9;object-position:center 60%}.house .span2{grid-column:auto;grid-row:auto}.dwg,.triad{grid-template-columns:minmax(0,1fr)}.signrow{flex-direction:column;align-items:flex-start}.sculpt{grid-template-columns:minmax(0,1fr)}body{font-size:15.5px}.three,.prin,.two,.tut,.talks,.more,.exp,.offer,.nums{grid-template-columns:minmax(0,1fr)}.time,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top a.o{display:none}}
 </style>
 </head>
 <body>
@@ -327,10 +327,10 @@ footer.end{padding:28px max(5vw,18px);font-size:13px;color:var(--mute);border-to
     <figure class="rv"><img src="img/tutorial-heft.jpg" alt="Zwei Hefte Vectorworks Tutorial Architektur-BIM mit dem Haus auf dem Titel"><figcaption><b>Gelehrt.</b> Tutorial „Architektur-BIM“, Lehrheft des Herstellers, 2020</figcaption></figure>
     <figure class="rv"><img src="img/haus-bim.jpg" alt="Schnitt durch das BIM Modell mit Fensterliste"><figcaption><b>Modelliert.</b> Schnitt und Fensterliste aus einem Modell, openBIM</figcaption></figure>
     <figure class="wide rv"><img src="img/haus-strasse.jpg" alt="Straßenseite mit Schriftzug Odenwaldstraße und Hausnummer an der Fassade"><figcaption><b>Straßenseite.</b> Schriftzug und Hausnummer an der Fassade</figcaption></figure>
-    <figure class="wide rv vw"><img src="img/vw2027-dbd.jpg" alt="Das Haus Odenwaldstraße als BIM Modell in Vectorworks 2027, Wand und Fenster mit DBD BIM Kostendaten verknüpft"><figcaption><b>Vectorworks 2027.</b> Dasselbe Haus zeigt die Neuheit: vom Modell zu Kosten und Ausschreibung mit DBD BIM. Bild: Vectorworks Germany</figcaption></figure>
     <figure class="rv"><img src="img/haus-wohnen.jpg" alt="Wohnraum mit Kamin und Blick ins Tal"><figcaption><b>Wohnen.</b> Der Blick ins Tal</figcaption></figure>
     <figure class="rv"><img src="img/haus-essen.jpg" alt="Essplatz mit Panoramafenster ins Grüne"><figcaption><b>Essen.</b> Das Fenster als Bild</figcaption></figure>
-    <figure class="rv"><img src="img/haus-aufstockung.jpg" alt="Visualisierung einer Aufstockung mit Dachterrasse"><figcaption><b>Weitergedacht.</b> Aufstockung 8², Studie, ungebaut</figcaption></figure>
+    <figure class="rv vw"><img src="img/vw2027-dbd.jpg" alt="Das Haus Odenwaldstraße als BIM Modell in Vectorworks 2027, Wand und Fenster mit DBD BIM Kostendaten verknüpft"><figcaption><b>Vectorworks 2027.</b> Dasselbe Haus zeigt die Neuheit, vom Modell zu Kosten und Ausschreibung. Bild: Vectorworks Germany</figcaption></figure>
+    <figure class="wide rv auf"><img src="img/haus-aufstockung.jpg" alt="Visualisierung einer Aufstockung mit Dachterrasse"><figcaption><b>Weitergedacht.</b> Aufstockung 8², Studie, ungebaut</figcaption></figure>
   </div>
 </div></section>
 
