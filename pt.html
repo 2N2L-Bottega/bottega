@@ -63,13 +63,13 @@ nav.top a{text-decoration:none;padding:10px 0}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .num b{display:block;font-size:clamp(46px,7vw,88px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .num span{display:block;margin-top:10px;font-size:15px;color:var(--mute);max-width:26ch}
-.time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.time{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
 .time div{padding:14px 12px 0 0;position:relative}
 .time div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
 .time div:last-child::before{background:var(--grey)}
 .time b{font-size:21px;display:block}
 /* Werkzeuge */
-.tools{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}.tools .fuw{max-width:1100px;margin:0 auto;width:100%}
 .mini{display:block;width:60px;height:44px;margin-bottom:6px}
 .fuw svg{width:100%;height:auto;display:block}.fu path{fill:none;stroke:currentColor;stroke-linejoin:round}.fu .b{stroke-width:1.6}.fu .g{stroke-width:.5;opacity:.45}.fu .c{stroke-width:.9;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}.fuw.in .fu .c{stroke-dashoffset:0}
 .tl{list-style:none;padding:0;margin:20px 0}
@@ -100,7 +100,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .tut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 .tut a{display:block;padding:18px;background:var(--card);text-decoration:none}
 /* Vorträge */
-.talks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(16px,3vw,32px);margin-top:26px}
+.talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(16px,3vw,32px);margin-top:26px}
 .talk.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 clamp(20px,3vw,40px);align-items:end}
 .talk.lead .tx{padding-bottom:6px}.talk.lead img{aspect-ratio:3/2;object-position:center;margin:0}
 .talk.lead h3{font-size:clamp(24px,2.6vw,34px)}.talk.lead p{font-size:16px}
@@ -200,9 +200,9 @@ nav.top .nl{display:flex;gap:20px;align-items:center}
   <p class="claim">Dalla linea allo spazio.</p>
   <div class="cols">
     <div>
-      <h1>Projetar de igual para igual. De arquiteto para arquiteto.</h1>
-      <p class="sub">Estratégia digital, pensada a partir do projeto</p>
-      <p class="lead">A Bottega alla pari acompanha ateliês de arquitetura e estúdios de design da ferramenta digital ao seu próprio método: com CAD, BIM e IA, ao serviço da sua cultura de projeto.</p>
+      <h1>Pensamos a partir do projeto. Não do software.</h1>
+      <p class="sub">O ser humano no centro · Projetar de igual para igual, de arquiteto para arquiteto</p>
+      <p class="lead">A Bottega alla pari acompanha ateliês de arquitetura e estúdios de design da ferramenta digital ao seu próprio método. CAD, BIM e IA estão ao serviço das pessoas que projetam: ampliam aquilo que sabemos fazer. O juízo, a responsabilidade e o projeto continuam a ser nossos.</p>
     </div>
     <div>
       <p><b>Marco Iannelli, arquiteto.</b> Desde 2010 na interseção entre software e prática de arquitetura.</p>
@@ -240,7 +240,7 @@ nav.top .nl{display:flex;gap:20px;align-items:center}
   </div>
   <p class="rv" style="margin-top:22px"><b>Porquê musa:</b> <span class="small">Um modelo que acompanha áreas, quantidades e avaliação do ciclo de vida torna visíveis as consequências de uma decisão enquanto o projeto ainda está em aberto. Pincel e musa para Picasso: o princípio orientador desde 2016. Hoje junta-se o coautor. E sabemos exatamente quando pegar no esboço.</span></p>
   <div class="prin">
-    <div class="rv"><b>Pensamos a partir do projeto. Não do software.</b><span class="small">Ensinar projeto com ferramentas, de preferência digitais: maior qualidade de desenho, alcançada com mais facilidade e escalável.</span></div>
+    <div class="rv"><b>O ser humano no centro.</b><span class="small">Uma abordagem humanista: a máquina amplia a mão, não substitui o juízo. As tarefas podem ser delegadas, o pensamento não. Quem projeta continua a ser autor.</span></div>
     <div class="rv"><b>Não impomos uma visão. Afinamos a vossa.</b><span class="small">Percebemos como o vosso ateliê projeta e preparamos o caminho. Percorrê-lo cabe a vós.</span></div>
     <div class="rv"><b>Alla pari.</b><span class="small">Ensinamos o que nós próprios construímos. De arquiteto para arquiteto.</span></div>
   </div>
@@ -257,7 +257,9 @@ nav.top .nl{display:flex;gap:20px;align-items:center}
     <div><b>2012</b><span class="small">BIM: o computador como musa</span></div>
     <div><b>2016</b><span class="small">Coach.ing, princípio pincel e musa</span></div>
     <div><b>2018</b><span class="small">Fundação da 2N2L</span></div>
-    <div><b>2026</b><span class="small">Bottega alla pari</span></div>
+    <div><b>2022</b><span class="small">Formador bim STANDARD</span></div>
+    <div><b>2025</b><span class="small">Investigação e docência, HFT Stuttgart</span></div>
+    <div><b>2027</b><span class="small">Bottega alla pari</span></div>
   </div>
 </div></section>
 
@@ -428,7 +430,7 @@ play();
 document.getElementById('logo').addEventListener('click',play);
 
 /* Galerie */
-const g=[['panton-chair','Panton Chair','panton-chair'],['fussball','Futebol','fußball'],['landschaftsatrium','Átrio paisagístico','landschaftsatrium'],['kunsthaus-graz','Kunsthaus Graz','kunsthaus-graz'],['verhuellter-reichstag','Reichstag embrulhado','verhüllter-reichstag'],['ueberdachung','Cobertura','überdachung'],['lords-cricket-ground','Lord’s Cricket Ground','lords-cricket-ground'],['heizkoerper','Radiador','heizkörper']];
+const g=[['verhuellter-reichstag','Reichstag embrulhado','verhüllter-reichstag'],['ueberdachung','Cobertura','überdachung'],['lords-cricket-ground','Lord’s Cricket Ground','lords-cricket-ground'],['panton-chair','Panton Chair','panton-chair'],['fussball','Futebol','fußball'],['landschaftsatrium','Átrio paisagístico','landschaftsatrium'],['kunsthaus-graz','Kunsthaus Graz','kunsthaus-graz'],['heizkoerper','Radiador','heizkörper']];
 const gal=document.getElementById('gal');
 gal.innerHTML=g.map(([f,t,u])=>`<a href="https://www.2n2l.de/bottega/${encodeURIComponent(u)}/"><img loading="lazy" src="img/${f}.jpg" alt="${t}, modelo 3D"><span>${t}</span></a>`).join('');
 const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+14;gal.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
@@ -445,9 +447,10 @@ const t=[
 ];
 document.getElementById('talks').innerHTML=t.map(([i,d,h,p,l],n)=>`<div class="talk rv${n?'':' lead'}">${l.length?`<a href="${l[0][1]}">`:""}<img loading="lazy" src="img/${i}" alt="${h}">${l.length?"</a>":""}<div class="tx"><div class="k">${d}</div><h3>${h}</h3><p>${p}</p>${l.map(([a,u])=>`<a class="l" href="${u}">${a} ↗</a>`).join('')}</div></div>`).join('');
 const m=[
- ['Janeiro de 2026','Webinar «KI in Vectorworks 2026»','Com Frank Sänger (ComputerWorks), 3.000 inscrições.',[['YouTube','https://www.youtube.com/watch?v=e5R91f5kzbg'],['Vimeo','https://vimeo.com/1159233627'],['Relatório','https://www.vectorworks.de/news/so-veraendert-kuenstliche-intelligenz-die-planung']]],
+ ['Janeiro de 2026','Webinar «KI in Vectorworks 2026»','Com Frank Sänger (Vectorworks), 3.000 inscrições.',[['YouTube','https://www.youtube.com/watch?v=e5R91f5kzbg'],['Vimeo','https://vimeo.com/1159233627'],['Relatório','https://www.vectorworks.de/news/so-veraendert-kuenstliche-intelligenz-die-planung']]],
  ['Setembro de 2026','Vectorworks Education Days','Palestra: a IA no processo de projeto.',[]],
- ['desde 2025','HFT Stuttgart','Investigação aplicada em projeto e construção digital, projeto Eco-Box. Docência em ferramentas digitais.',[]],
+ ['29 de agosto de 2025','KI-Bau Community','Convidado especial de Jacqueline Peter: VERAS no projeto. Como do esboço e do modelo nasce a imagem.',[]],
+ ['desde 2025','HFT Stuttgart','Colaborador académico para BIM no projeto de construção modular em madeira Eco-Box. Desde outubro de 2026 docente de Ferramentas Digitais, Arquitetura de Interiores.',[]],
  ['em curso','bim STANDARD, módulos 3 e 4','Docente de coordenação e gestão da informação.',[['Página de orador','https://bimstandard.de/referent/marco-iannelli/']]]
 ];
 document.getElementById('more').innerHTML=m.map(([d,h,p,l])=>`<div class="rv"><div class="k">${d}</div><b>${h}</b><p class="small" style="margin:2px 0 4px">${p}</p>${l.map(([a,u])=>`<a class="small" style="margin-right:14px" href="${u}">${a} ↗</a>`).join('')}</div>`).join('');
@@ -462,7 +465,10 @@ const x=[
  ['2017','Atelier Brückner, Stuttgart','Workshops de introdução ao Vectorworks e ao BIM para a equipa do Grand Egyptian Museum, um dos maiores museus do mundo. Apoio na ligação inteligente das peças expostas a bases de dados, para otimizar o projeto expositivo. Por encomenda da Freiraum Stuttgart.'],
  ['2019','Sonnentag Architektur, Schwäbisch Gmünd','Direção de BIM e projeto digital, desde 2026 procurador, art director e head of AI. Antes cliente de formação.'],
  ['2020','Tutorial Vectorworks «Architektur-BIM»','Manual do fabricante, projeto de exemplo: a própria casa.'],
+ ['2022','bim STANDARD','Formador no programa nacional alemão de qualificação BIM, desde março de 2022. Módulos 3 e 4: coordenação e gestão da informação.'],
  ['2024','Qualificação','BIM Professional, TU Munique · Practitioner openBIM Coordination, buildingSMART e VDI.'],
+ ['2025','HFT Stuttgart, Eco-Box','Colaborador académico para BIM no projeto de construção modular em madeira Eco-Box, desde março de 2025. Investigação aplicada em projeto e construção digital.'],
+ ['2026','HFT Stuttgart, docência Ferramentas Digitais','Faculdade de Arquitetura e Design, Arquitetura de Interiores, desde outubro de 2026. Métodos digitais de projeto, pensamento computacional e abordagens próprias à representação do espaço na licenciatura. Com o Prof. Andreas Kretzer e o Prof. Dr. Philipp Reinfeld.'],
  ['2026','Chaos · CG Connect Hero','Artigos e renderizações · <a href="https://cgconnect.chaos.com/members/75731-marco-iannelli">Ver perfil ↗</a>']
 ];
 const ex=document.getElementById('exp');
