@@ -7,18 +7,20 @@ function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 /* Menüpunkte, die nach außen führen (Text im Jimdo-Menü -> Ziel) */
 var EXT={"think ai":"https://2n2l-bottega.github.io/think_ai/","bottega":"https://2n2l-bottega.github.io/bottega/"};
 
-/* Sprache: Deutsch ist Standard, Englisch per Knopf oder Browsersprache */
+/* Sprache: Deutsch ist Standard; EN, IT, PT per Knopf oder Browsersprache */
+var LANGS=["de","en","it","pt"];
 var lang=get("n2-lang");
-if(!lang){lang=((navigator.language||"de").toLowerCase().indexOf("de")===0)?"de":"en"}
+if(LANGS.indexOf(lang)<0){var nl=(navigator.language||"de").toLowerCase().slice(0,2);lang=nl==="de"?"de":(nl==="it"||nl==="pt"?nl:"en")}
+var MODE={de:["Hell","Dunkel"],en:["Light","Dark"],it:["Chiaro","Scuro"],pt:["Claro","Escuro"]};
 
 function applyLang(){
   var els=D.querySelectorAll("[data-en]");
   for(var i=0;i<els.length;i++){var el=els[i];
     if(el.dataset.de===undefined)el.dataset.de=el.innerHTML;
-    el.innerHTML=lang==="en"?el.dataset.en:el.dataset.de}
+    el.innerHTML=lang==="de"?el.dataset.de:(el.dataset[lang]||el.dataset.en)}
   var al=D.querySelectorAll("[data-en-alt]");
-  for(i=0;i<al.length;i++){var a=al[i];if(a.dataset.deAlt===undefined)a.dataset.deAlt=a.alt;a.alt=lang==="en"?a.dataset.enAlt:a.dataset.deAlt}
-  H.setAttribute("data-n2-lang",lang);
+  for(i=0;i<al.length;i++){var a=al[i];if(a.dataset.deAlt===undefined)a.dataset.deAlt=a.alt;a.alt=lang==="de"?a.dataset.deAlt:a.dataset.enAlt}
+  H.setAttribute("lang",lang);
 }
 
 function init(){
@@ -33,13 +35,13 @@ function init(){
 
   /* Bedienleiste */
   var c=D.createElement("div");c.className="n2-ctl";
-  if(isHome){var lb=D.createElement("button");lb.type="button";lb.className="n2-lang";
-    lb.textContent=lang==="en"?"DE":"EN";lb.setAttribute("aria-label",lang==="en"?"Deutsch":"English");
-    lb.addEventListener("click",function(){lang=lang==="en"?"de":"en";set("n2-lang",lang);applyLang();
-      lb.textContent=lang==="en"?"DE":"EN";lb.setAttribute("aria-label",lang==="en"?"Deutsch":"English");ml()});
-    c.appendChild(lb)}
+  if(isHome){var lg=D.createElement("div");lg.className="n2-lang";
+    LANGS.forEach(function(l){var b=D.createElement("button");b.type="button";b.textContent=l.toUpperCase();b.dataset.l=l;
+      b.addEventListener("click",function(){lang=l;set("n2-lang",l);applyLang();mark();ml()});lg.appendChild(b)});
+    function mark(){[].forEach.call(lg.children,function(b){b.classList.toggle("on",b.dataset.l===lang)})}
+    mark();c.appendChild(lg)}
   var mb=D.createElement("button");mb.type="button";mb.className="n2-mode";
-  function ml(){var d=H.classList.contains("dark");mb.textContent=lang==="en"&&isHome?(d?"Light":"Dark"):(d?"Hell":"Dunkel")}
+  function ml(){var d=H.classList.contains("dark");var t=MODE[isHome?lang:"de"];mb.textContent=d?t[0]:t[1]}
   mb.addEventListener("click",function(){var d=H.classList.toggle("dark");set("n2-mode",d?"dark":"light");ml()});
   c.appendChild(mb);D.body.appendChild(c);
 
