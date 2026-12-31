@@ -50,6 +50,12 @@ function setup(){
   var D=document;
 
   /* Hover-Videos: Maus drüber spielt, auf Touch beim Sichtbarwerden */
+  /* Profil: Langfassung beim Drüberfahren über "Mehr lesen" oder per Klick */
+  D.querySelectorAll(".n2-more-btn").forEach(function(b){if(b.dataset.ok)return;b.dataset.ok=1;
+    var bio=b.closest(".n2-bio");b.removeAttribute("onclick");
+    var t0=0;
+    b.addEventListener("mouseenter",function(){if(!bio.classList.contains("open")){bio.classList.add("open");t0=Date.now()}});
+    b.addEventListener("click",function(){if(Date.now()-t0<1500)return;bio.classList.toggle("open")})});
   var touch=matchMedia("(hover:none)").matches;
   D.querySelectorAll("[data-hv]").forEach(function(el){var v=el.querySelector("video");if(!v||el.dataset.hvOk)return;el.dataset.hvOk=1;
     function on(){v.play().then(function(){el.classList.add("playing")}).catch(function(){})}
