@@ -62,7 +62,7 @@ function setup(){
   D.querySelectorAll("[data-hv]").forEach(function(el){var v=el.querySelector("video");if(!v||el.dataset.hvOk)return;el.dataset.hvOk=1;
     function on(){v.muted=true;v.playsInline=true;if(v.readyState===0)v.load();v.play().then(function(){el.classList.add("playing")}).catch(function(){})}
     function off(){v.pause();el.classList.remove("playing")}
-    if(touch&&"IntersectionObserver" in window){new IntersectionObserver(function(e){e[0].isIntersecting?on():off()},{threshold:.6}).observe(el)}
+    if(touch&&"IntersectionObserver" in window){new IntersectionObserver(function(e){e[0].isIntersecting?on():off()},{threshold:0,rootMargin:"-30% 0px -30% 0px"}).observe(el)}
     else{el.addEventListener("mouseenter",on);el.addEventListener("mouseleave",function(){off();v.currentTime=0})}});
 
   /* Zählwerk */
