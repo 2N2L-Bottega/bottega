@@ -23,7 +23,7 @@ h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-heig
 .kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .script{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;line-height:1}
 .lead{font-size:clamp(20px,2.2vw,30px);line-height:1.45;font-weight:300;margin:0}
-.l{font-size:clamp(32px,4.4vw,64px)}
+.l{font-size:clamp(32px,4.4vw,64px);overflow-wrap:anywhere}
 .btn{display:inline-block;font-weight:900;font-size:14px;letter-spacing:.16em;padding:16px 26px;text-transform:uppercase;border:0;cursor:pointer;font-family:inherit}
 .btn.w{background:#fff;color:#111}.btn.k{background:var(--ink);color:var(--bg)}
 .link{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:6px}
@@ -72,8 +72,9 @@ nav a:hover{opacity:1}
 </section>
 
 <style>
-.state{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6vw;align-items:start}
-.state .script{font-size:clamp(44px,5vw,70px);display:block}
+.state{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,2fr);gap:6vw;align-items:start}
+.state .l{font-size:clamp(30px,3.4vw,54px);line-height:1}
+.state .script{font-size:clamp(34px,3.6vw,56px);display:block;margin-top:6px}
 .state p{margin:0 0 20px;max-width:62ch}
 @media(max-width:820px){.state{grid-template-columns:1fr;gap:24px}}
 </style>
