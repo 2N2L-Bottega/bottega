@@ -237,7 +237,7 @@ textarea{min-height:90px;resize:vertical}
 <label class="ck full-w"><input type="checkbox" id="ag" required>I understand that the phone will not come back, that soap changes over time, and that the artist decides on form and title.</label>
 <div class="full-w"><button class="btn k" type="submit">Send application</button></div>
 </form>
-<div id="ok"><b>Thank you.</b> <span class="note">In this prototype nothing is sent. On the live site the application goes to the studio.</span></div>
+<div id="ok"><b>Thank you.</b> <span class="note">Your e-mail program opens with the application to iannellim@gmail.com. Please send it from there.</span></div>
 <p class="note" style="margin-top:18px">Prices on request. The image shows the artist's own phone, the first one placed in the coffin.</p></div>
 </div></section>
 
@@ -347,7 +347,7 @@ sw2.addEventListener('click',()=>set(!document.body.classList.contains('dark')))
 try{if(localStorage.getItem('soap-light')==='off')set(true)}catch(e){}
 const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
 const f=document.getElementById('f');
-f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}f.style.display='none';document.getElementById('ok').style.display='block';f.reset()});
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const b='Name: '+f.nm.value+'\nE-mail: '+f.em.value+'\n\nThe phone in one sentence:\n'+f.st.value;location.href='mailto:iannellim@gmail.com?subject='+encodeURIComponent('Personal Relic · application')+'&body='+encodeURIComponent(b);f.style.display='none';document.getElementById('ok').style.display='block';f.reset()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
