@@ -223,6 +223,7 @@ body.dark .mp .rt,body.dark .mp .st circle.c{filter:url(#glow)}
 .mp-card{position:absolute;left:0;bottom:0;width:min(360px,100%);background:var(--bg);border:1px solid var(--line);padding:22px 22px 18px;backdrop-filter:blur(6px)}
 .mp-card time{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .mp-card h3{margin:8px 0 6px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:17px;line-height:1.25}
+.mp-card img.zero{display:block;width:100%;height:min(28vh,220px)!important;max-height:none;object-fit:cover;object-position:50% 35%;margin-bottom:14px}
 .mp-card p{margin:0;color:var(--mute);font-size:15px}
 .mp-card .th{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .mp-card .th img{width:46px;height:60px;object-fit:cover;opacity:.9}
@@ -236,7 +237,7 @@ body.dark .mp .rt,body.dark .mp .st circle.c{filter:url(#glow)}
 <div class="mp-head"><div><p class="kicker">Afterlife · Map</p><h2 class="l">Where the relics went</h2></div>
 <div class="mp-ctl"><button id="mpPlay" class="on">Play the pilgrimage</button><button data-v="eu" aria-pressed="false">Europe</button><button data-v="ov" aria-pressed="true">Overview</button><button data-v="us" aria-pressed="false">USA</button></div></div>
 <div class="mp-stage">
-<svg id="mpSvg" viewBox="0 0 1000 520" role="img" aria-label="World map of the pilgrimage of the relics from Schwäbisch Gmünd to Milan, Rome, Berlin, Cupertino and Austin">
+<svg id="mpSvg" viewBox="0 0 1000 520" role="img" aria-label="Map of the pilgrimage of the relics from the Rechberg chapel and Schwäbisch Gmünd to Milan, Rome, Berlin, Cupertino and Austin">
 <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <path class="sph" id="mpSph"/><path class="grat" id="mpGrat"/><path class="land" id="mpLand"/><g id="mpRoutes"></g><g id="mpSt"></g></svg>
 <div class="mp-card" id="mpCard" aria-live="polite"></div>
@@ -249,19 +250,19 @@ body.dark .mp .rt,body.dark .mp .st circle.c{filter:url(#glow)}
 (function(){
 const M=window.MAPDATA;if(!M)return;const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',svg=$('mpSvg');
 $('mpSph').setAttribute('d',M.sphere);$('mpGrat').setAttribute('d',M.grat);$('mpLand').setAttribute('d',M.land);
-const ST={gmuend:['Schwäbisch Gmünd',-1],milano:['Milano',1],roma:['Roma · Vaticano',1],cupertino:['Cupertino',-1],austin:['Austin',1],berlin:['Berlin',-1]};
+const ST={rechberg:['Rechberg Chapel',1],gmuend:['Schwäbisch Gmünd',-1],milano:['Milano',1],roma:['Roma · Vaticano',1],cupertino:['Cupertino',-1],austin:['Austin',1],berlin:['Berlin',-1]};
 const E=[
-['2026-04-03','gmuend','Good Friday 2026','The first phone','A 20 km run ends at the church door. The phone stays outside.'],
+['2026-04-03','rechberg','00 · The Genesis · Good Friday 2026','Relic Zero','Before the twelve relics, there was one phone. A green iPhone 13 mini. Its story begins at the chapel on the Rechberg, above Schwäbisch Gmünd.','relic-zero'],
 ['2026-09-18','gmuend','18.9.–31.10.2026','Guerilla Domus','A coffin at the Johanniskirche collects the phones. Twelve are cast in soap.'],
 ['2026-12-10','berlin','December 2026','Matthäus VIII · Berlin','Given to a mentor, in person, with its signed banderole.'],
 ['2026-12-11','gmuend','11.12.2026','Simon Zelotes XI · Thaddäus X','Handed over in the town hall of Schwäbisch Gmünd.'],
 ['2026-12-12','gmuend','12.12.2026','Thomas VII sets off','Shipped to California, tracked by an AirTag.'],
 ['2026-12-15','milano','15.12.2026 · 20:15','Petrus I passes Milan','On the way to Rome, carried by hand.'],
-['2026-12-17','roma','17.12.2026','Petrus I reaches Rome','The personal handover at the Vatican follows from 7 January 2027.'],
+['2026-12-17','roma','17.12.2026','Petrus I reaches Rome','The handover at the Vatican is planned from 7 January 2027.'],
 ['2026-12-17','cupertino','17.12.2026','Thomas arrives at Apple Park','A yellow iPhone XR returns to where it was designed.'],
 ['2026-12-30','austin','30.12.2026','Last seen in Austin, Texas','The AirTag reports Thomas in Texas. The pilgrimage continues without us.'],
-['2027-01-07','roma','from 7.1.2027','Vatican','Handover of Petrus I.']];
-const R=[['matthaeus','2026-12-09','2026-12-10'],['thomas','2026-12-12','2026-12-17'],['petrus1','2026-12-13','2026-12-15'],['petrus2','2026-12-15','2026-12-17'],['airtag','2026-12-18','2026-12-30',1]];
+['2027-01-07','roma','Planned · from 7.1.2027','Vatican · planned','Handover of Petrus I, planned. Not yet done.']];
+const R=[['run','2026-04-03','2026-07-01'],['matthaeus','2026-12-09','2026-12-10'],['thomas','2026-12-12','2026-12-17'],['petrus1','2026-12-13','2026-12-15'],['petrus2','2026-12-15','2026-12-17'],['airtag','2026-12-18','2026-12-30',1]];
 const IMG={gmuend:[['andreas','II'],['jakobus-ae','III'],['johannes','IV'],['philippus-day','V'],['bartholomaeus','VI'],['jakobus-j','IX'],['thaddaeus','X'],['simon','XI'],['iudas-day','XII'],['xiii','XIII']],milano:[['petrus','I']],roma:[['petrus','I']],cupertino:[['thomas-glow','VII']],austin:[['thomas-glow','VII']],berlin:[['matthaeus-2','VIII']]};
 const T=s=>Date.parse(s+'T12:00:00Z');
 const K=[...new Set(E.map(e=>e[0]))].map(T);
@@ -270,19 +271,19 @@ const sts={};for(const k in ST){const [x,y]=M.pts[k],g=document.createElementNS(
  g.innerHTML=`<circle class="p" cx="${x}" cy="${y}"/><circle class="c" cx="${x}" cy="${y}"/><text x="${x}" y="${y}">${ST[k][0]}</text>`;
  g.addEventListener('click',()=>{stop();show(k,true)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(k,true)}});
  $('mpSt').appendChild(g);sts[k]=g}
-const V={eu:M.euVB,ov:[90,0,650,338],us:[128,108,168,87.4]};let vb=V.ov.slice(),cur=null,cam="ov";svg.setAttribute("viewBox",vb.join(" "));
-function scaleUI(){const s=vb[2]/1000;for(const r in paths){paths[r].p.style.strokeWidth=1.4*s;paths[r].s=s}for(const k in sts){const g=sts[k],[x,y]=M.pts[k],c=g.querySelector('.c'),p=g.querySelector('.p'),t=g.querySelector('text');c.setAttribute('r',3.2*s);p.style.setProperty('--r0',3*s+'px');p.style.setProperty('--r1',14*s+'px');t.setAttribute('font-size',9*s);t.style.strokeWidth=3*s+'px';const d=ST[k][1];t.setAttribute('x',x+(d>0?7:-7)*s);t.setAttribute('y',y+3*s);t.setAttribute('text-anchor',d>0?'start':'end')}}
+const V={lo:M.loVB,eu:M.euVB,ov:[90,0,650,338],us:[128,108,168,87.4]};let vb=V.ov.slice(),cur=null,cam="ov";svg.setAttribute("viewBox",vb.join(" "));
+function scaleUI(){const s=vb[2]/1000;for(const r in paths){paths[r].p.style.strokeWidth=1.4*s;paths[r].s=s}for(const k in sts){const g=sts[k],[x,y]=M.pts[k],c=g.querySelector('.c'),p=g.querySelector('.p'),t=g.querySelector('text');c.setAttribute('r',3.2*s);p.style.setProperty('--r0',3*s+'px');p.style.setProperty('--r1',14*s+'px');t.setAttribute('font-size',9);t.style.strokeWidth='3px';const d=ST[k][1];t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('transform',`translate(${x+(d>0?7:-7)*s} ${y+3*s}) scale(${s})`);t.setAttribute('text-anchor',d>0?'start':'end')}sts.rechberg.querySelector('text').style.display=vb[2]>6?'none':''}
 function setVB(to){const from=vb.slice(),t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;vb=from.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));scaleUI();if(k<1)requestAnimationFrame(f)})(t0)}
 const vbtn=[...document.querySelectorAll('.mp-ctl [data-v]')];let manual=false;
 function zoom(k){if(k===cam)return;cam=k;vbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));setVB(V[k])}
 vbtn.forEach(b=>b.onclick=()=>{stop();manual=true;zoom(b.dataset.v)});
-function camFor(d){if(d<T('2026-12-12'))return'eu';if(d<T('2026-12-18'))return'ov';if(d<T('2027-01-04'))return'us';return'eu'}
-function card(k,evs){const im=(IMG[k]||[]).map(i=>`<figure><img src="img/${i[0]}.jpg" alt=""><figcaption>${i[1]}</figcaption></figure>`).join('');const e=evs[evs.length-1];
+function camFor(d){if(d<T('2026-08-01'))return'lo';if(d<T('2026-12-12'))return'eu';if(d<T('2026-12-18'))return'ov';if(d<T('2027-01-04'))return'us';return'eu'}
+function card(k,evs){const e=evs[evs.length-1];if(e[5]){$('mpCard').innerHTML=`<img class="zero" src="img/${e[5]}.jpg" alt="${e[3]}"><time>${e[2]}</time><h3>${e[3]}</h3><p>${e[4]}</p>`;return}const im=(IMG[k]||[]).map(i=>`<figure><img src="img/${i[0]}.jpg" alt=""><figcaption>${i[1]}</figcaption></figure>`).join('');
  $('mpCard').innerHTML=`<time>${e[2]}</time><h3>${e[3]}</h3><p>${e[4]}</p>${k==='gmuend'?'<p style="margin-top:10px;font-size:13px">Ten relics stayed in Schwäbisch Gmünd and the region, among them the thirteenth, kept by the artist.</p>':''}<div class="th">${im}</div>`}
 function show(k,all){const now=cur;const evs=E.filter(e=>e[1]===k&&(all||T(e[0])<=now));card(k,evs.length?evs:E.filter(e=>e[1]===k));for(const s in sts)sts[s].classList.toggle('act',s===k)}
 function dateAt(v){const n=K.length-1,x=v/1000*n,i=Math.min(n-1,Math.floor(x)),f=x-i;return K[i]+(K[i+1]-K[i])*f}
 function render(v){cur=dateAt(v);for(const r in paths){const o=paths[r],q=Math.max(0,Math.min(1,(cur-o.a)/(o.b-o.a)));const ds=paths[r].s||1;o.p.style.strokeDasharray=o.dash?(4*ds)+' '+(5*ds):o.L+' '+(o.L+1);o.p.style.strokeDashoffset=o.dash?0:o.L*(1-q);if(o.dash)o.p.style.opacity=q;}
- let last=null;const seen={};E.forEach(e=>{if(T(e[0])<=cur+1){seen[e[1]]=1;last=e}});for(const k in sts)sts[k].classList.toggle('on',!!seen[k]);
+ let last=null;const seen={};E.forEach(e=>{if(T(e[0])<=cur+1){seen[e[1]]=1;last=e}});seen.gmuend=1;for(const k in sts)sts[k].classList.toggle('on',!!seen[k]);
  if(last){const evs=E.filter(e=>e[1]===last[1]&&T(e[0])<=cur+1);card(last[1],evs);for(const s in sts)sts[s].classList.toggle('act',s===last[1]);$('mpO').textContent=last[2]}}
 const rng=$('mpR');rng.oninput=()=>{stop();manual=false;render(+rng.value);zoom(+rng.value>=1000?'ov':camFor(cur))};
 let raf=null;function stop(){if(raf){cancelAnimationFrame(raf);raf=null;$('mpPlay').textContent='Play the pilgrimage'}}
@@ -296,13 +297,13 @@ let played=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!played&
 <section id="pilgrimage"><div class="wrap pil">
 <div><p class="kicker">Afterlife</p><h2 class="l">The Pilgrimage</h2>
 <ol class="tl">
-<li><time>Good Friday 2026</time><div><b>The first phone</b><p>A 20 km run ends at the church door.</p></div></li>
+<li><time>00 · Good Friday 2026 · Rechberg</time><div><b>The Genesis · Relic Zero</b><p>Before the twelve relics, there was one phone: a green iPhone 13 mini. Its story begins at the chapel on the Rechberg.</p></div></li>
 <li><time>18.9.–31.10.2026</time><div><b>Guerilla Domus</b><p>The coffin at the west portal of the Johanniskirche collects the phones.</p></div></li>
 <li><time>11.12.2026 · Rathaus</time><div><b>Simon Zelotes XI and Thaddäus X</b><p>Handed over in the town hall of Schwäbisch Gmünd.</p></div></li>
 <li><time>12.12.2026</time><div><b>Thomas VII/XII sets off</b><p>Handed over for shipping to California, tracked by an AirTag.</p></div></li>
 <li><time>15.12.2026 · 20:15 · Milano</time><div><b>Petrus I/XII passes Milan</b><p>On the way to Rome, carried by hand.</p></div></li>
 <li><time>17.12.2026 · Cupertino</time><div><b>Thomas arrives at Apple Park</b><p>A yellow iPhone XR returns to where it was designed.</p></div></li>
-<li><time>17.12.2026 · Roma</time><div><b>Petrus I/XII reaches Rome</b><p>The personal handover at the Vatican follows from 7 January 2027.</p></div></li>
+<li><time>17.12.2026 · Roma</time><div><b>Petrus I/XII reaches Rome</b><p>The handover at the Vatican is planned from 7 January 2027.</p></div></li>
 <li><time>2026</time><div><b>Johannes IV/XII stays</b><p>With the priest who hosted the work.</p></div></li>
 <li><time>Since 22.12.2026</time><div><b>Rathaus Schwäbisch Gmünd</b><p>The series continues in the town hall until Easter 2027.</p></div></li>
 </ol>
@@ -443,7 +444,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 <script>
 {
 const W=[
-["I","Petrus","petrus","","In Rome · handover from 7 January","Arrived in Rome on 17 December 2026. The personal handover at the Vatican follows from 7 January 2027."],
+["I","Petrus","petrus","","In Rome · handover planned","Arrived in Rome on 17 December 2026. The handover at the Vatican is planned from 7 January 2027."],
 ["II","Andreas","andreas","","Placed",""],
 ["III","Jakobus d. Ä.","jakobus-ae","","Placed",""],
 ["IV","Johannes","johannes","","With the priest","Stayed with the priest who hosted Guerilla Domus."],
