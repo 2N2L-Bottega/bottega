@@ -220,7 +220,7 @@ body.dark .mp .rt,body.dark .mp .st circle.c{filter:url(#glow)}
 .mp .st.act circle.p{animation:mpp 1.8s ease-out infinite}
 @keyframes mpp{0%{opacity:.9;r:var(--r0)}100%{opacity:0;r:var(--r1)}}
 .mp .st text{fill:var(--ink);font-family:var(--sans);font-weight:800;letter-spacing:.12em;text-transform:uppercase;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
-.mp-card{position:absolute;right:0;bottom:0;width:min(360px,100%);background:var(--bg);border:1px solid var(--line);padding:22px 22px 18px;backdrop-filter:blur(6px)}
+.mp-card{position:absolute;left:0;bottom:0;width:min(360px,100%);background:var(--bg);border:1px solid var(--line);padding:22px 22px 18px;backdrop-filter:blur(6px)}
 .mp-card time{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .mp-card h3{margin:8px 0 6px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:17px;line-height:1.25}
 .mp-card p{margin:0;color:var(--mute);font-size:15px}
@@ -234,7 +234,7 @@ body.dark .mp .rt,body.dark .mp .st circle.c{filter:url(#glow)}
 </style>
 <section class="mp" id="map"><div class="wrap">
 <div class="mp-head"><div><p class="kicker">Afterlife · Map</p><h2 class="l">Where the relics went</h2></div>
-<div class="mp-ctl"><button id="mpPlay" class="on">Play the pilgrimage</button><button id="mpW" aria-pressed="true">World</button><button id="mpE" aria-pressed="false">Europe</button></div></div>
+<div class="mp-ctl"><button id="mpPlay" class="on">Play the pilgrimage</button><button data-v="eu" aria-pressed="false">Europe</button><button data-v="ov" aria-pressed="true">Overview</button><button data-v="us" aria-pressed="false">USA</button></div></div>
 <div class="mp-stage">
 <svg id="mpSvg" viewBox="0 0 1000 520" role="img" aria-label="World map of the pilgrimage of the relics from Schwäbisch Gmünd to Milan, Rome, Berlin, Cupertino and Austin">
 <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -270,11 +270,13 @@ const sts={};for(const k in ST){const [x,y]=M.pts[k],g=document.createElementNS(
  g.innerHTML=`<circle class="p" cx="${x}" cy="${y}"/><circle class="c" cx="${x}" cy="${y}"/><text x="${x}" y="${y}">${ST[k][0]}</text>`;
  g.addEventListener('click',()=>{stop();show(k,true)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(k,true)}});
  $('mpSt').appendChild(g);sts[k]=g}
-let vb=[0,0,1000,520],cur=null;
+const V={eu:M.euVB,ov:[90,0,650,338],us:[128,108,168,87.4]};let vb=V.ov.slice(),cur=null,cam="ov";svg.setAttribute("viewBox",vb.join(" "));
 function scaleUI(){const s=vb[2]/1000;for(const r in paths){paths[r].p.style.strokeWidth=1.4*s;paths[r].s=s}for(const k in sts){const g=sts[k],[x,y]=M.pts[k],c=g.querySelector('.c'),p=g.querySelector('.p'),t=g.querySelector('text');c.setAttribute('r',3.2*s);p.style.setProperty('--r0',3*s+'px');p.style.setProperty('--r1',14*s+'px');t.setAttribute('font-size',9*s);t.style.strokeWidth=3*s+'px';const d=ST[k][1];t.setAttribute('x',x+(d>0?7:-7)*s);t.setAttribute('y',y+3*s);t.setAttribute('text-anchor',d>0?'start':'end')}}
 function setVB(to){const from=vb.slice(),t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;vb=from.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));scaleUI();if(k<1)requestAnimationFrame(f)})(t0)}
-function zoom(eu){$('mpW').setAttribute('aria-pressed',!eu);$('mpE').setAttribute('aria-pressed',eu);setVB(eu?M.euVB:[0,0,1000,520])}
-$('mpW').onclick=()=>zoom(false);$('mpE').onclick=()=>zoom(true);
+const vbtn=[...document.querySelectorAll('.mp-ctl [data-v]')];let manual=false;
+function zoom(k){if(k===cam)return;cam=k;vbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));setVB(V[k])}
+vbtn.forEach(b=>b.onclick=()=>{stop();manual=true;zoom(b.dataset.v)});
+function camFor(d){if(d<T('2026-12-12'))return'eu';if(d<T('2026-12-18'))return'ov';if(d<T('2027-01-04'))return'us';return'eu'}
 function card(k,evs){const im=(IMG[k]||[]).map(i=>`<figure><img src="img/${i[0]}.jpg" alt=""><figcaption>${i[1]}</figcaption></figure>`).join('');const e=evs[evs.length-1];
  $('mpCard').innerHTML=`<time>${e[2]}</time><h3>${e[3]}</h3><p>${e[4]}</p>${k==='gmuend'?'<p style="margin-top:10px;font-size:13px">Ten relics stayed in Schwäbisch Gmünd and the region, among them the thirteenth, kept by the artist.</p>':''}<div class="th">${im}</div>`}
 function show(k,all){const now=cur;const evs=E.filter(e=>e[1]===k&&(all||T(e[0])<=now));card(k,evs.length?evs:E.filter(e=>e[1]===k));for(const s in sts)sts[s].classList.toggle('act',s===k)}
@@ -282,10 +284,10 @@ function dateAt(v){const n=K.length-1,x=v/1000*n,i=Math.min(n-1,Math.floor(x)),f
 function render(v){cur=dateAt(v);for(const r in paths){const o=paths[r],q=Math.max(0,Math.min(1,(cur-o.a)/(o.b-o.a)));const ds=paths[r].s||1;o.p.style.strokeDasharray=o.dash?(4*ds)+' '+(5*ds):o.L+' '+(o.L+1);o.p.style.strokeDashoffset=o.dash?0:o.L*(1-q);if(o.dash)o.p.style.opacity=q;}
  let last=null;const seen={};E.forEach(e=>{if(T(e[0])<=cur+1){seen[e[1]]=1;last=e}});for(const k in sts)sts[k].classList.toggle('on',!!seen[k]);
  if(last){const evs=E.filter(e=>e[1]===last[1]&&T(e[0])<=cur+1);card(last[1],evs);for(const s in sts)sts[s].classList.toggle('act',s===last[1]);$('mpO').textContent=last[2]}}
-const rng=$('mpR');rng.oninput=()=>{stop();render(+rng.value)};
+const rng=$('mpR');rng.oninput=()=>{stop();manual=false;render(+rng.value);zoom(+rng.value>=1000?'ov':camFor(cur))};
 let raf=null;function stop(){if(raf){cancelAnimationFrame(raf);raf=null;$('mpPlay').textContent='Play the pilgrimage'}}
-$('mpPlay').onclick=()=>{if(raf){stop();return}let v=+rng.value>=1000?0:+rng.value,t0=null;$('mpPlay').textContent='Pause';if(v===0)zoom(false);
- (function f(n){if(t0===null)t0=n-v*14;v=Math.min(1000,(n-t0)/14);rng.value=v;render(v);if(v<1000)raf=requestAnimationFrame(f);else{raf=null;$('mpPlay').textContent='Play again'}})(performance.now())};
+let endT=null;$('mpPlay').onclick=()=>{if(raf){stop();return}clearTimeout(endT);manual=false;let v=+rng.value>=1000?0:+rng.value,t0=null;$('mpPlay').textContent='Pause';
+ (function f(n){if(t0===null)t0=n-v*22;v=Math.min(1000,(n-t0)/22);rng.value=v;render(v);zoom(camFor(cur));if(v<1000)raf=requestAnimationFrame(f);else{raf=null;$('mpPlay').textContent='Play again';endT=setTimeout(()=>{if(!manual&&!raf)zoom('ov')},2200)}})(performance.now())};
 scaleUI();render(1000);
 let played=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!played&&!matchMedia('(prefers-reduced-motion:reduce)').matches){played=true;rng.value=0;$('mpPlay').click()}},{threshold:.5}).observe(svg);
 })();
