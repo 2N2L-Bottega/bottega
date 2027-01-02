@@ -45,12 +45,23 @@ nav{display:flex;gap:22px;overflow-x:auto;flex:1;justify-content:flex-end;scroll
 nav a{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:12px 0;opacity:.85}
 nav a:hover{opacity:1}
 .sw{background:none;border:1px solid currentColor;color:inherit;font:800 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:0 16px;min-height:40px;cursor:pointer;white-space:nowrap}
-@media(max-width:760px){nav{display:none}header .wrap{justify-content:space-between}}
+.mb{display:none;background:none;border:0;color:inherit;width:40px;height:40px;position:relative;cursor:pointer;padding:0}
+.mb span{position:absolute;left:8px;right:8px;height:2px;background:currentColor;transition:transform .3s,top .3s}
+.mb span:first-child{top:15px}.mb span:last-child{top:23px}
+header.open .mb span:first-child{top:19px;transform:rotate(45deg)}header.open .mb span:last-child{top:19px;transform:rotate(-45deg)}
+@media(max-width:1100px){
+ header .wrap{justify-content:space-between}.brand{margin-right:auto}.mb{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:12px 4vw 24px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+ header.open nav{display:flex}header.open{background:var(--bg);color:var(--ink)}
+ nav a{font-size:20px;font-weight:900;letter-spacing:.1em;padding:14px 0;border-top:1px solid var(--line)}
+}
+@media(max-width:520px){.sw{padding:0 10px;font-size:11px}.brand{font-size:12px;letter-spacing:.12em}}
 </style>
 <header id="hd"><div class="wrap">
 <a class="brand" href="#top">2N2L · SOAP OPERA</a>
-<nav aria-label="Sections"><a href="#twelve">The Twelve</a><a href="#light">Light</a><a href="#pilgrimage">Pilgrimage</a><a href="#relics">Personal Relics</a><a href="#films">Films</a><a href="#inquire">Inquire</a></nav>
+<nav id="nv" aria-label="Sections"><a href="#twelve">Twelve</a><a href="#light">Light</a><a href="#pilgrimage">Pilgrimage</a><a href="#relics">Relics</a><a href="#films">Films</a><a href="#inquire">Contact</a></nav>
 <button class="sw" id="sw" aria-pressed="false">Light off</button>
+<button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nv"><span></span><span></span></button>
 </div></header>
 
 <style>
@@ -346,7 +357,7 @@ const set=on=>{document.body.classList.toggle('dark',on);document.querySelectorA
 sw.addEventListener('click',()=>set(!document.body.classList.contains('dark')));
 sw2.addEventListener('click',()=>set(!document.body.classList.contains('dark')));
 try{if(localStorage.getItem('soap-light')==='off')set(true)}catch(e){}
-const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
+const hd=document.getElementById('hd');const mb=document.getElementById('mb');mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o)});document.getElementById('nv').addEventListener('click',e=>{if(e.target.closest('a')){hd.classList.remove('open');mb.setAttribute('aria-expanded',false)}});const onS=()=>hd.classList.toggle('solid',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
 const f=document.getElementById('f');
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const b='Name: '+f.nm.value+'\nE-mail: '+f.em.value+'\n\nThe phone in one sentence:\n'+f.st.value;location.href='mailto:iannellim@gmail.com?subject='+encodeURIComponent('Personal Relic · application')+'&body='+encodeURIComponent(b);f.style.display='none';document.getElementById('ok').style.display='block';f.reset()});
 }
