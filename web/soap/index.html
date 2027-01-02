@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOAP OPERA</title>
+<meta name="claude:search" content="Gallery website prototype for an art series of smartphones cast in glycerin soap and presented as relics. Visitors browse twelve unique works with large photographs, switch off the light to see the same pieces lit from behind, follow their pilgrimage, watch short films and apply for a commissioned relic. Clean black and white layout with bold uppercase type and script accents.">
+<style>
+@font-face{font-family:Mulish;font-weight:300;font-display:swap;src:url(fonts/mulish-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:400;font-display:swap;src:url(fonts/mulish-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:800;font-display:swap;src:url(fonts/mulish-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:900;font-display:swap;src:url(fonts/mulish-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Allura;font-weight:400;font-display:swap;src:url(fonts/allura-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--sans:Mulish,"Avenir Next",Avenir,sans-serif;--script:Allura,cursive}
+body.dark{--bg:#0c0c0c;--ink:#f1efe9;--mute:#9a968e;--line:#262626}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:clip;transition:background .8s,color .8s}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 4vw}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.script{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;line-height:1}
+.lead{font-size:clamp(20px,2.2vw,30px);line-height:1.45;font-weight:300;margin:0}
+.l{font-size:clamp(32px,4.4vw,64px)}
+.btn{display:inline-block;font-weight:900;font-size:14px;letter-spacing:.16em;padding:16px 26px;text-transform:uppercase;border:0;cursor:pointer;font-family:inherit}
+.btn.w{background:#fff;color:#111}.btn.k{background:var(--ink);color:var(--bg)}
+.link{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:6px}
+.note{font-size:13px;color:var(--mute)}
+section{padding:12vh 0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+img[data-night]{transition:opacity .9s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .4s,color .4s}
+header.solid{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{font-weight:900;letter-spacing:.16em;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:22px;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
+nav a{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:12px 0;opacity:.85}
+nav a:hover{opacity:1}
+.sw{background:none;border:1px solid currentColor;color:inherit;font:800 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:0 16px;min-height:40px;cursor:pointer;white-space:nowrap}
+@media(max-width:760px){nav{display:none}header .wrap{justify-content:space-between}}
+</style>
+<header id="hd"><div class="wrap">
+<a class="brand" href="#top">2N2L · SOAP OPERA</a>
+<nav aria-label="Sections"><a href="#twelve">The Twelve</a><a href="#light">Light</a><a href="#pilgrimage">Pilgrimage</a><a href="#relics">Personal Relics</a><a href="#films">Films</a><a href="#inquire">Inquire</a></nav>
+<button class="sw" id="sw" aria-pressed="false">Light off</button>
+</div></header>
+
+<style>
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#111;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+.cap{position:absolute;z-index:2;left:4vw;right:4vw;bottom:7vh;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.cap h1{font-size:clamp(52px,10vw,150px)}
+.cap .script{font-size:clamp(40px,5vw,72px);display:block;margin-top:6px}
+.cap p{max-width:420px;margin:0 0 18px}
+</style>
+<section class="hero" id="top">
+<img src="img/table-wide.jpg" alt="Twelve soap relics on blue velvet in the Johanniskirche, Schwäbisch Gmünd">
+<img src="img/night-2.jpg" alt="" data-night style="opacity:0">
+<div class="cap">
+<div><p class="kicker">Marco Iannelli · 2N2L · 2026</p><h1>Soap Opera</h1><span class="script">Relics of the digital age</span></div>
+<div><p>Smartphones surrendered in a church, cast at night in glycerin soap. The phone lasts. The soap sweats, shrinks and fades.</p><a class="btn w" href="#twelve">See the Twelve</a></div>
+</div>
+</section>
+
+<style>
+.state{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6vw;align-items:start}
+.state .script{font-size:clamp(44px,5vw,70px);display:block}
+.state p{margin:0 0 20px;max-width:62ch}
+@media(max-width:820px){.state{grid-template-columns:1fr;gap:24px}}
+</style>
+<section><div class="wrap state">
+<div><p class="kicker">Origin</p><h2 class="l">Stop being illuminated</h2><span class="script">by your phone</span></div>
+<div>
+<p class="lead" style="margin-bottom:28px">On Good Friday 2026 the artist ran twenty kilometres and discarded his smartphone before entering the Johanniskirche in Schwäbisch Gmünd.</p>
+<p>During <em>Guerilla Domus</em> (18 September to 31 October 2026) a coffin stood at the west portal. Visitors laid their phones inside. At night, in a kitchen, liquid soap was poured into empty milk cartons and closed over twelve of them. Each block carries a signed banderole with the name of an apostle.</p>
+<p class="note">Signed, numbered, unique. Soap changes over time. This is part of the work.</p>
+<p style="margin-top:28px"><a class="btn k" href="#films">Watch the films</a></p>
+</div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:6px}
+.split img{width:100%;height:78vh;min-height:420px;object-fit:cover}
+@media(max-width:820px){.split{grid-template-columns:1fr}.split img{height:60vh}}
+</style>
+<div class="split" aria-label="The coffin">
+<img src="img/coffin.jpg" alt="Phones surrendered by visitors inside the coffin" loading="lazy">
+<img src="img/coffin-church.jpg" alt="The open coffin in front of an AI image of the procession" loading="lazy">
+</div>
+
+<style>
+.cen{background:#050914;color:#efe9dc;text-align:center}
+.cen img{width:min(100%,760px);margin:0 auto 40px}
+.cen p{max-width:60ch;margin:0 auto}
+</style>
+<section class="cen"><div class="wrap">
+<img src="img/cenacolo.jpg" alt="Il Cenacolo by Leonardo in Milan, photographed by visitors with phones, above the twelve relics in Schwäbisch Gmünd" loading="lazy">
+<p class="lead">In Milan the Last Supper is seen through screens. In Schwäbisch Gmünd the screens lie on the table, and the centre stays empty.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 14px;margin-top:6vh}
+.tile{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font-family:inherit}
+.tile .ph{aspect-ratio:3/4;overflow:hidden;background:#e9e7e2;position:relative}
+body.dark .tile .ph{background:#1a1a1a}
+.tile img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .6s,opacity .9s}
+.tile:hover img{transform:scale(1.03)}
+.tile .no{display:grid;place-items:center;height:100%;font-weight:900;letter-spacing:.16em;font-size:12px;color:var(--mute);text-transform:uppercase}
+.tile b{display:block;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:14px;margin-top:14px}
+.tile span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xiii{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;align-items:center;margin-top:10vh}
+.xiii img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.xiii h3{font-size:clamp(48px,7vw,110px);margin:0;line-height:.9}
+.xiii .script{font-size:clamp(34px,3.6vw,54px);display:block;margin:6px 0 18px}
+@media(max-width:820px){.xiii{grid-template-columns:1fr}}
+.thumbs{display:flex;gap:8px;margin-top:10px}.thumbs img{width:64px;height:84px;object-fit:cover;cursor:pointer;opacity:.6;max-height:none}.thumbs img.on{opacity:1;outline:2px solid currentColor}
+</style>
+<section id="twelve"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><p class="kicker">The original collection, 2026</p><h2 class="l">The Twelve</h2></div><p class="note" style="margin:0">All twelve have been placed. Click a work for details.</p></div>
+<div class="grid" id="g"></div>
+<div class="xiii"><img src="img/xiii.jpg" alt="The thirteenth relic, a white iPhone in soap on a slate plinth" loading="lazy"><div><p class="kicker">Outside the count</p><h3 class="l">XIII</h3><span class="script">the thirteenth</span><p>One more block than apostles. It stays with the artist, on its slate plinth, as the reference for the series. Not for sale.</p></div></div>
+</div></section>
+
+<style>
+.full{position:relative;height:92vh;min-height:520px;overflow:hidden;background:#000}
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,0) 60%)}
+.mid{position:absolute;z-index:2;left:4vw;top:50%;transform:translateY(-50%);max-width:520px;color:#fff}
+.mid .script{font-size:clamp(44px,5vw,72px);display:block;margin:8px 0 20px}
+</style>
+<div class="full" id="light">
+<img src="img/iudas-glow-wide.jpg" alt="Iudas Iscariot XII lit from behind on a black, gold spattered surface" loading="lazy">
+<div class="mid"><p class="kicker">Light</p><h2 class="l">Only the light</h2><span class="script">shows what rests inside</span><p style="margin:0 0 24px">By day the blocks are milky and closed. Set in front of a light, the phone appears as a shadow.</p><button class="btn w" id="sw2">Switch off the light</button></div>
+</div>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6vh}
+.pair{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000;cursor:pointer;border:0;padding:0}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
+.pair img+img{opacity:0}
+.pair.on img+img,body.dark .pair img+img{opacity:1}
+.pair span{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font:900 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+@media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section><div class="wrap">
+<p class="kicker">Day and night</p><h2 class="l">The same relic, twice</h2>
+<p class="note" style="margin-top:12px">Tap or hover a work to switch its light.</p>
+<div class="pairs" id="pairs"></div>
+</div></section>
+
+<style>
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;background:#0c0c0c;color:#f1efe9}
+.tf img{width:100%;height:100%;min-height:70vh;object-fit:cover}
+.tf div{padding:10vh 5vw;align-self:center}
+.tf .script{font-size:clamp(40px,4.4vw,64px);display:block;margin:8px 0 22px}
+.tf dl{margin:40px 0 0;border-bottom:1px solid rgba(241,239,233,.18)}
+.tf dl>div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:16px 0;border-top:1px solid rgba(241,239,233,.18);align-items:baseline}
+.tf dt{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#f1efe9}
+.tf dd{margin:0;font-size:16px;color:#bdb9b0}
+@media(max-width:820px){.tf{grid-template-columns:1fr}.tf img{min-height:50vh}}
+</style>
+<section class="tf" id="transfiguration">
+<img src="img/night-1.jpg" alt="Six relics lit by tea lights in the dark" loading="lazy">
+<div><p class="kicker">2027 · in preparation</p><h2 class="l">Transfiguration</h2><span class="script">Studies for a church window</span>
+<p>Soap panels set in front of light, never lit from within. The phone stays dark. Only the light around it changes, the way daylight finds a church window.</p>
+<dl><div><dt>Inside</dt><dd>The whole phone, battery included.</dd></div><div><dt>Light</dt><dd>From outside only. Nothing glows within.</dd></div><div><dt>Edition</dt><dd>Each panel is unique.</dd></div></dl></div>
+</section>
+
+<style>
+.pil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start}
+.tl{list-style:none;margin:5vh 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.tl time{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.tl b{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.pil img{width:100%;aspect-ratio:4/5;object-fit:cover;position:sticky;top:90px}
+@media(max-width:820px){.pil{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}.pil img{position:static}}
+</style>
+<section id="pilgrimage"><div class="wrap pil">
+<div><p class="kicker">Afterlife</p><h2 class="l">The Pilgrimage</h2>
+<ol class="tl">
+<li><time>Good Friday 2026</time><div><b>The first phone</b><p>A 20 km run ends at the church door.</p></div></li>
+<li><time>18.9.–31.10.2026</time><div><b>Guerilla Domus</b><p>The coffin at the west portal of the Johanniskirche collects the phones.</p></div></li>
+<li><time>11.12.2026 · Rathaus</time><div><b>Simon Zelotes XI and Thaddäus X</b><p>Handed over in the town hall of Schwäbisch Gmünd.</p></div></li>
+<li><time>12.12.2026</time><div><b>Thomas VII/XII sets off</b><p>Handed over for shipping to California, tracked by an AirTag.</p></div></li>
+<li><time>15.12.2026 · 20:15 · Milano</time><div><b>Petrus I/XII passes Milan</b><p>On the way to Rome, carried by hand.</p></div></li>
+<li><time>17.12.2026 · Cupertino</time><div><b>Thomas arrives at Apple Park</b><p>A yellow iPhone XR returns to where it was designed.</p></div></li>
+<li><time>17.12.2026 · Roma</time><div><b>Petrus I/XII reaches Rome</b><p>The personal handover at the Vatican follows from 7 January 2027.</p></div></li>
+<li><time>2026</time><div><b>Johannes IV/XII stays</b><p>With the priest who hosted the work.</p></div></li>
+<li><time>Since 22.12.2026</time><div><b>Rathaus Schwäbisch Gmünd</b><p>The series continues in the town hall until Easter 2027.</p></div></li>
+</ol>
+<p class="note">Rome and Cupertino are stations of the pilgrimage, not partners. No endorsement by the Holy See or Apple is implied.</p></div>
+<img src="img/signed-row.jpg" alt="Signed relics on velvet in front of the apse" loading="lazy" style="aspect-ratio:auto;height:80vh">
+</div></section>
+
+<style>
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6vw}
+.rel img{width:100%;height:100%;min-height:60vh;object-fit:cover}
+.steps{list-style:none;padding:0;margin:30px 0;counter-reset:s}
+.steps li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:9em 1fr;gap:16px}
+.steps b{font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:grid;gap:6px}
+input,textarea{font:300 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;min-height:44px;border-radius:0}
+textarea{min-height:90px;resize:vertical}
+.full-w{grid-column:1/-1}
+.ck{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:300;font-size:14px}
+.ck input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+#ok{display:none;padding:20px 0;border-top:2px solid var(--ink)}
+@media(max-width:820px){.rel{grid-template-columns:1fr}form{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="relics"><div class="wrap rel">
+<img src="img/orange-light.jpg" alt="The artist's orange iPhone, the first phone in the coffin, cast in soap" loading="lazy">
+<div><p class="kicker">Commissions · by application</p><h2 class="l">Personal Relics</h2>
+<p class="lead" style="margin-top:20px">Your phone, surrendered and cast. Not a keepsake of the device, but the end of it.</p>
+<ol class="steps">
+<li><b>Apply</b><span>Tell the story of the phone in one sentence.</span></li>
+<li><b>Selection</b><span>A limited number each year. No design wishes.</span></li>
+<li><b>Surrender</b><span>Data erased, SIM removed. The phone goes in whole, battery included.</span></li>
+<li><b>Casting</b><span>Poured at night. Form and title by the artist.</span></li>
+<li><b>Certificate</b><span>Signed, numbered, with notes on the material.</span></li>
+</ol>
+<form id="f" novalidate>
+<label>Name<input id="nm" autocomplete="name" required></label>
+<label>E-mail<input id="em" type="email" autocomplete="email" required></label>
+<label class="full-w">The phone in one sentence<textarea id="st" required placeholder="What did it carry?"></textarea></label>
+<label class="ck full-w"><input type="checkbox" id="ag" required>I understand that the phone will not come back, that soap changes over time, and that the artist decides on form and title.</label>
+<div class="full-w"><button class="btn k" type="submit">Send application</button></div>
+</form>
+<div id="ok"><b>Thank you.</b> <span class="note">In this prototype nothing is sent. On the live site the application goes to the studio.</span></div>
+<p class="note" style="margin-top:18px">Prices on request. The image shows the artist's own phone, the first one placed in the coffin.</p></div>
+</div></section>
+
+<style>
+.films{display:flex;gap:14px;margin-top:6vh;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.film{position:relative;flex:0 0 auto;height:min(84vh,1000px);aspect-ratio:9/16;scroll-snap-align:start;overflow:hidden;background:#000;color:#fff}
+.film iframe{position:absolute;z-index:1;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.film.on iframe{opacity:1}.film.on::before,.film.on::after{opacity:0}
+.film::before,.film::after{transition:opacity .4s}
+.film i{position:absolute;z-index:3;left:0;bottom:0;height:3px;width:0;background:#fff}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .6s,opacity .4s}
+.film:hover img{transform:scale(1.03);opacity:.65}
+.film::before{content:"";position:absolute;z-index:2;left:50%;top:46%;width:74px;height:74px;margin:-37px 0 0 -37px;border:2px solid #fff;border-radius:50%}
+.film::after{content:"";position:absolute;z-index:2;left:50%;top:46%;margin:-11px 0 0 -6px;border-left:20px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.film div{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}
+.film b{display:block;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.film span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+@media(max-width:700px){.film{height:auto;width:82vw}}
+</style>
+<section id="films" style="padding-top:0"><div class="wrap">
+<p class="kicker">From the church and the studio</p><h2 class="l">Films</h2>
+<div class="films">
+<a class="film" data-yt="nKfoaSRteNc" href="https://youtube.com/shorts/nKfoaSRteNc" target="_blank" rel="noopener"><img src="img/film-run.jpg" alt="" loading="lazy"><div><b>Stop being illuminated by your phone</b><span>Good Friday 2026 · the run</span></div></a>
+<a class="film" data-yt="TqelPL5H6Mk" href="https://youtube.com/shorts/TqelPL5H6Mk" target="_blank" rel="noopener"><img src="img/film-lastselfie.jpg" alt="" loading="lazy"><div><b>The Last Selfie</b><span>Throw it away</span></div></a>
+<a class="film" data-yt="6bflWPyyXng" href="https://youtube.com/shorts/6bflWPyyXng" target="_blank" rel="noopener"><img src="img/film-vernissage.jpg" alt="" loading="lazy"><div><b>Vernissage Guerilla Domus</b><span>18.9.2026 · Johanniskirche</span></div></a>
+<a class="film" data-yt="sGi_3Xt5C_0" href="https://youtube.com/shorts/sGi_3Xt5C_0" target="_blank" rel="noopener"><img src="img/film-unpacking.jpg" alt="" loading="lazy"><div><b>Unpacking the Apostles</b><span>29.10.2026 · 1,288 views</span></div></a>
+<a class="film" data-yt="LSumdq8qUVo" href="https://youtube.com/shorts/LSumdq8qUVo" target="_blank" rel="noopener"><img src="img/film-relic.jpg" alt="" loading="lazy"><div><b>When technology becomes a relic</b><span>31.10.2026 · 1,088 views</span></div></a>
+<a class="film" data-yt="JakrE4gMcL4" href="https://youtube.com/shorts/JakrE4gMcL4" target="_blank" rel="noopener"><img src="img/film-thomas.jpg" alt="" loading="lazy"><div><b>Thomas · Return to the Creator</b><span>22.11.2026 · Sunday of Remembrance</span></div></a>
+</div>
+<p class="note" style="margin-top:16px">Hover to watch fifteen seconds. Click for the full film.</p>
+</div></section>
+
+<style>
+.press{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:2px solid var(--ink);padding-top:24px}
+.press b{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:820px){.press{grid-template-columns:1fr 1fr}}
+</style>
+<section style="padding-top:0"><div class="wrap">
+<p class="kicker" style="margin-bottom:16px">Coverage</p>
+<div class="press"><div><b>SWR</b><span class="note">Television</span></div><div><b>Tagesschau</b><span class="note">Television</span></div><div><b>DIE ZEIT</b><span class="note">Letter to the editor</span></div><div><b>einhorn Jahrbuch 2026</b><span class="note">Cover</span></div></div>
+</div></section>
+
+<style>
+.inq{position:relative;min-height:80vh;overflow:hidden;background:#000;padding:0;color:#fff}
+.inq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.inq .cap{bottom:9vh}
+.inq .script{font-size:clamp(40px,5vw,72px)}
+footer{padding:30px 0 44px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+<section class="inq" id="inquire">
+<img src="img/trio-table.jpg" alt="Matthäus, Thaddäus and Simon Zelotes on velvet" loading="lazy">
+<div class="cap"><div><p class="kicker">Works · Exhibitions · Institutions</p><h2 class="l">Inquire</h2><span class="script">Tutto torna</span></div>
+<div><a class="btn w" href="mailto:iannellim@gmail.com?subject=SOAP%20OPERA">Write to the studio</a><p class="note" style="color:#ddd;margin:12px 0 0">iannellim@gmail.com</p></div></div>
+</section>
+<footer><div class="wrap"><span>© 2026 Marco Iannelli · 2N2L · Il Pittore Immateriale</span><span><a href="https://www.2n2l.de">2n2l.de</a> · Imprint · Privacy</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1100px,96vw);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dl #dm{display:block;width:100%;height:82vh;object-fit:cover}
+.thumbs{padding:0 0 10px 10px}
+.dl>div{padding:6vh 4vw;align-self:center}
+.dl dl{display:grid;grid-template-columns:8em 1fr;gap:10px 14px;margin:24px 0;font-size:15px}
+.dl dt{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.dl dd{margin:0}
+.x{position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:760px){.dl{grid-template-columns:1fr}.dl #dm{height:56vh}}
+</style>
+<dialog id="d"><button class="x" id="x" aria-label="Close">×</button><div class="dl" id="dc"></div></dialog>
+
+<script>
+{
+const W=[
+["I","Petrus","petrus","","In Rome · handover from 7 January","Arrived in Rome on 17 December 2026. The personal handover at the Vatican follows from 7 January 2027."],
+["II","Andreas","andreas","","Placed",""],
+["III","Jakobus d. Ä.","jakobus-ae","","Placed",""],
+["IV","Johannes","johannes","","With the priest","Stayed with the priest who hosted Guerilla Domus."],
+["V","Philippus","philippus-day","philippus-glow","Placed","A space grey iPhone, set diagonally in the block. By day a shadow, at night it turns to amber."],
+["VI","Bartholomäus","bartholomaeus","","Placed",""],
+["VII","Thomas","thomas-day","thomas-glow","On pilgrimage · Cupertino","A yellow iPhone XR, almost blind inside the soap."],
+["VIII","Matthäus","matthaeus-2","","Given as a gift","Given to a mentor, in person, with its signed banderole.",["matthaeus-2","matthaeus-3","matthaeus-back"]],
+["IX","Jakobus d. J.","jakobus-j","","Placed",""],
+["X","Thaddäus","thaddaeus","","Handed over · 11.12.2026","Handed over on 11 December 2026, the same day as Simon Zelotes.",["thaddaeus","thaddaeus-simon"]],
+["XI","Simon Zelotes","simon","","City of Schwäbisch Gmünd · 11.12.2026","Handed over to the Lord Mayor of Schwäbisch Gmünd on 11 December 2026. The darkest phone of the twelve.",["simon","simon-2","thaddaeus-simon"]],
+["XII","Iudas Iscariot","iudas-day","iudas-glow","Placed","The most opaque of the twelve. It gives up its phone only to light."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph=w=>w[2]?`<img src="img/${w[2]}.jpg" alt="${esc(w[1])} ${w[0]}/XII" loading="lazy">${w[3]?`<img src="img/${w[3]}.jpg" alt="" loading="lazy" data-night style="opacity:0">`:""}`:`<div class="no">Image to follow</div>`;
+const g=document.getElementById('g');
+g.innerHTML=W.map((w,i)=>`<button class="tile" data-i="${i}"><div class="ph">${ph(w)}</div><b>${esc(w[1])}</b><span>${w[0]}/XII · ${esc(w[4])}</span></button>`).join('');
+const d=document.getElementById('d'),dc=document.getElementById('dc');
+g.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const w=W[+b.dataset.i];const dark=document.body.classList.contains('dark');const src=dark&&w[3]?w[3]:w[2];
+dc.innerHTML=`${src?`<div><img id="dm" src="img/${src}.jpg" alt="${esc(w[1])}">${w[6]?`<div class="thumbs">${w[6].map((t,j)=>`<img src="img/${t}.jpg" alt="" data-t="${t}" class="${j?"":"on"}">`).join("")}</div>`:""}</div>`:`<div class="no" style="min-height:50vh;display:grid;place-items:center">Image to follow</div>`}<div><p class="kicker">Soap Opera · The Twelve</p><h2 class="l">${esc(w[1])}</h2><p class="script" style="font-size:44px;margin:10px 0 0">${w[0]} / XII</p><dl><dt>Year</dt><dd>2026</dd><dt>Medium</dt><dd>Glycerin soap, smartphone, signed banderole</dd><dt>Dimensions</dt><dd>to be measured</dd><dt>Edition</dt><dd>Unique</dd><dt>Provenance</dt><dd>Guerilla Domus, Johanniskirche Schwäbisch Gmünd</dd><dt>Status</dt><dd>${esc(w[4])}</dd></dl><p>${esc(w[5]||'Story of this apostle to follow.')}</p><p class="note">Soap changes over time. This is part of the work.</p></div>`;d.showModal()});
+dc.addEventListener('click',e=>{const t=e.target.closest('.thumbs img');if(!t)return;document.getElementById('dm').src='img/'+t.dataset.t+'.jpg';dc.querySelectorAll('.thumbs img').forEach(i=>i.classList.toggle('on',i===t))});
+document.getElementById('x').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+const P=[["thomas-day","thomas-glow","Thomas VII"],["iudas-day","iudas-glow","Iudas XII"],["white-7","glow-a","Day · Night"],["white-10","glow-b","Day · Night"]];
+const pe=document.getElementById('pairs');
+pe.innerHTML=P.map(p=>`<button class="pair" aria-label="Switch light: ${esc(p[2])}"><img src="img/${p[0]}.jpg" alt="${esc(p[2])} by day" loading="lazy"><img src="img/${p[1]}.jpg" alt="${esc(p[2])} lit from behind" loading="lazy"><span>${esc(p[2])}</span></button>`).join('');
+pe.querySelectorAll('.pair').forEach(b=>{b.addEventListener('click',()=>b.classList.toggle('on'));b.addEventListener('mouseenter',()=>b.classList.add('on'));b.addEventListener('mouseleave',()=>b.classList.remove('on'))});
+const sw=document.getElementById('sw'),sw2=document.getElementById('sw2');
+const set=on=>{document.body.classList.toggle('dark',on);document.querySelectorAll('img[data-night]').forEach(i=>i.style.opacity=on?1:0);sw.setAttribute('aria-pressed',on);sw.textContent=on?'Light on':'Light off';sw2.textContent=on?'Switch the light on':'Switch off the light';try{localStorage.setItem('soap-light',on?'off':'on')}catch(e){}};
+sw.addEventListener('click',()=>set(!document.body.classList.contains('dark')));
+sw2.addEventListener('click',()=>set(!document.body.classList.contains('dark')));
+try{if(localStorage.getItem('soap-light')==='off')set(true)}catch(e){}
+const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}f.style.display='none';document.getElementById('ok').style.display='block';f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(function(){
+var T=15,live=!/claude|usercontent|localhost|^$/.test(location.hostname),touch=matchMedia('(hover:none)').matches;
+document.querySelectorAll('.film[data-yt]').forEach(function(f){
+ var fr=null,tm=null,bar=document.createElement('i');f.appendChild(bar);
+ function play(){if(!live||fr)return;fr=document.createElement('iframe');
+  fr.src='https://www.youtube-nocookie.com/embed/'+f.dataset.yt+'?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&start=0&end='+T;
+  fr.allow='autoplay; encrypted-media';fr.setAttribute('tabindex','-1');fr.title='';
+  fr.onload=function(){f.classList.add('on');bar.style.transition='width '+T+'s linear';requestAnimationFrame(function(){bar.style.width='100%'})};
+  f.insertBefore(fr,f.firstChild);tm=setTimeout(stop,(T+1.5)*1000)}
+ function stop(){clearTimeout(tm);if(fr){fr.remove();fr=null}f.classList.remove('on');bar.style.transition='none';bar.style.width=0}
+ if(touch){new IntersectionObserver(function(e){e[0].intersectionRatio>.7?play():stop()},{threshold:[0,.7]}).observe(f)}
+ else{f.addEventListener('mouseenter',play);f.addEventListener('mouseleave',stop)}
+});
+})();
+</script>
+</body>
+</html>
